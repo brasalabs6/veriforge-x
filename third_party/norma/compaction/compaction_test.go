@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/norma/llm"
+	"github.com/brasalabs6/norma/llm"
 )
 
 func bigMsg(role llm.Role, n int) llm.Message {

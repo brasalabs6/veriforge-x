@@ -273,7 +273,7 @@ func recordedRows(t *testing.T, tr *Traffic) []ExchangeMeta {
 // MITM extracts the username, and the CONNECT it opens to the chainbox carries
 // X-Chainbox: task-4711. The chainbox (mock) asserts the header arrived.
 func TestSessionHeaderReachesChainbox(t *testing.T) {
-	rig := startE2E(t, "artex", "secret", 7, "alpha")
+	rig := startE2E(t, "veryforge", "secret", 7, "alpha")
 
 	resp, err := rig.proxied.Get(rig.target.URL)
 	if err != nil {
@@ -306,7 +306,7 @@ func TestSessionHeaderReachesChainbox(t *testing.T) {
 // sends no proxy credentials gets no session header on the upstream hop — the
 // chainbox then rotates per connection, exactly as before this change.
 func TestSessionHeaderAbsentWithoutCredentials(t *testing.T) {
-	rig := startE2E(t, "artex", "secret", 7, "alpha")
+	rig := startE2E(t, "veryforge", "secret", 7, "alpha")
 
 	noAuthURL, err := url.Parse("http://" + strings.TrimPrefix(rig.tr.ProxyAddr(), "http://"))
 	if err != nil {
@@ -343,13 +343,13 @@ func TestSessionIdentityNeverReachesTarget(t *testing.T) {
 	}))
 	t.Cleanup(target.Close)
 
-	box := newChainboxMock(t, "artex", "secret", 11, "beta")
+	box := newChainboxMock(t, "veryforge", "secret", 11, "beta")
 	tr, err := Open(t.TempDir(), freePort(t))
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { tr.Close() })
-	if err := tr.SetUpstreamProxy("http://artex:secret@" + box.addr()); err != nil {
+	if err := tr.SetUpstreamProxy("http://veryforge:secret@" + box.addr()); err != nil {
 		t.Fatal(err)
 	}
 	go func() {
@@ -403,7 +403,7 @@ func TestSessionIdentityNeverReachesTarget(t *testing.T) {
 // TestChainCorrelationRecorded proves the CONNECT reply headers (chain name and
 // id) are captured and written onto every exchange recorded inside the tunnel.
 func TestChainCorrelationRecorded(t *testing.T) {
-	rig := startE2E(t, "artex", "secret", 42, "rot-alpha")
+	rig := startE2E(t, "veryforge", "secret", 42, "rot-alpha")
 
 	if _, err := rig.proxied.Get(rig.target.URL); err != nil {
 		t.Fatalf("request through MITM→chainbox failed: %v", err)
@@ -432,7 +432,7 @@ func TestBlockSignalFromRealTunnel(t *testing.T) {
 	}))
 	t.Cleanup(blocked.Close)
 
-	box := newChainboxMock(t, "artex", "secret", 77, "rot-gamma")
+	box := newChainboxMock(t, "veryforge", "secret", 77, "rot-gamma")
 	tr, err := open(t.TempDir(), freePort(t), func(*chainboxConfig) *notifier {
 		return newNotifier(&chainboxConfig{
 			base:  &url.URL{Scheme: "http", Host: strings.TrimPrefix(api.URL, "http://")},
@@ -443,7 +443,7 @@ func TestBlockSignalFromRealTunnel(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { tr.Close() })
-	if err := tr.SetUpstreamProxy("http://artex:secret@" + box.addr()); err != nil {
+	if err := tr.SetUpstreamProxy("http://veryforge:secret@" + box.addr()); err != nil {
 		t.Fatal(err)
 	}
 	go func() {

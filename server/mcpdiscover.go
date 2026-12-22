@@ -7,10 +7,10 @@ import (
 	"log"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/mcphttp"
-	"github.com/Autumn-27/norma/mcp"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/veriforge-x/mcphttp"
+	"github.com/brasalabs6/norma/mcp"
+	actool "github.com/brasalabs6/norma/tool"
 )
 
 // mcpClient is the shared surface of a connected MCP server (stdio, Streamable HTTP,

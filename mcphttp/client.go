@@ -23,9 +23,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/permission"
+	actool "github.com/brasalabs6/norma/tool"
 )
 
 const protocolVersion = "2025-06-18"
@@ -247,7 +247,7 @@ func (c *Client) initialize(ctx context.Context) error {
 	if _, err := c.call(ctx, "initialize", map[string]any{
 		"protocolVersion": version,
 		"capabilities":    map[string]any{},
-		"clientInfo":      map[string]any{"name": "artex", "version": "0.2"},
+		"clientInfo":      map[string]any{"name": "veryforge", "version": "0.2"},
 	}); err != nil {
 		return err
 	}

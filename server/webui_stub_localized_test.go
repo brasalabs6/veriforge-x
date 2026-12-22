@@ -13,7 +13,7 @@ import (
 // served by the default (!embedui) build must get a Korean 404 body, not the old
 // Chinese one. This is the last user-facing HTTP error response in server/ that the
 // earlier `writeErr(`-only sweeps missed (it uses http.Error, not writeErr). If an
-// upstream re-sync reintroduces the Chinese literal, this test fails.
+// a change reintroduces the Chinese literal, this test fails.
 func TestWebUIStubErrorLocalized(t *testing.T) {
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodGet, "/", nil)

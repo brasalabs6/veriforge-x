@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
+	"github.com/brasalabs6/veriforge-x/agent"
+	"github.com/brasalabs6/veriforge-x/db"
 )
 
 const maxBatchControlIDs = 100

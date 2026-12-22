@@ -17,9 +17,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/norma/permission"
+	actool "github.com/brasalabs6/norma/tool"
 )
 
 // 本文件实现自定义工具执行器(docs/自定义工具设计.md)。system=false 的 tools 行按

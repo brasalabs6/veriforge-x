@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"testing"
 
-	actool "github.com/Autumn-27/norma/tool"
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
+	actool "github.com/brasalabs6/norma/tool"
+	"github.com/brasalabs6/veriforge-x/agent"
+	"github.com/brasalabs6/veriforge-x/db"
 )
 
 func names(tools []actool.CoreTool) map[string]actool.CoreTool {

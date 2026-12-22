@@ -12,12 +12,12 @@
       "submitting": "Logging in…",
       "title": "Log in",
       "username": "Username",
-      "welcome": "Welcome back. Enter your password to continue using ARTEX."
+      "welcome": "Welcome back. Enter your password to continue using VeryForge."
     },
     "setup": {
       "confirmPassword": "Confirm password",
       "confirmPlaceholder": "Re-enter your password",
-      "desc": "This is your first time using ARTEX. Set a login password for your account (at least 8 characters).",
+      "desc": "This is your first time using VeryForge. Set a login password for your account (at least 8 characters).",
       "errorBackend": "Can't connect to the backend service",
       "errorInit": "Initialization failed",
       "errorMismatch": "The two passwords don't match",
@@ -29,14 +29,14 @@
       "title": "Set up password",
       "setupToken": "Setup token",
       "setupTokenPlaceholder": "The 32-character token printed on the [auth] line of the server console log",
-      "setupTokenHelp": "To stop anyone else from claiming the admin account first, enter the setup token that is printed only in the terminal running the server (for Docker: docker compose logs artex).",
+      "setupTokenHelp": "To stop anyone else from claiming the admin account first, enter the setup token that is printed only in the terminal running the server (for Docker: docker compose logs veryforge).",
       "errorTokenEmpty": "Enter the setup token",
       "unavailableTitle": "Unable to confirm setup status",
       "unavailableDesc": "The backend or database is temporarily unavailable. To avoid overwriting a password that may already be set, setup is closed for now. Restore the service and try again.",
       "retry": "Retry"
     },
     "terms": {
-      "a1Body": "This software (ARTEX) is an open-source program distributed under the GNU Affero General Public License v3.0 (AGPL-3.0). Under this license you are free to use, copy, modify, and distribute the software. However, all derivative works (including online services provided to third parties over a network) must likewise be released under AGPL-3.0, and you must make the corresponding complete source code available to users. The full terms of AGPL-3.0 are governed by the LICENSE file distributed with the software.",
+      "a1Body": "This software (VeryForge) is an open-source program distributed under the GNU Affero General Public License v3.0 (AGPL-3.0). Under this license you are free to use, copy, modify, and distribute the software. However, all derivative works (including online services provided to third parties over a network) must likewise be released under AGPL-3.0, and you must make the corresponding complete source code available to users. The full terms of AGPL-3.0 are governed by the LICENSE file distributed with the software.",
       "a1Title": "Article 1 · Definitions and Open-Source License",
       "a2Body": "This software is provided solely for personal learning, code study, exploration of security-technology principles, and technical verification in a locally isolated environment that you have built yourself; it is suited to non-offensive, non-destructive purposes such as learning, academic research, and code review. Except as expressly permitted in this article, you must not use the software for any other purpose.",
       "a2Title": "Article 2 · Permitted Scope of Use",
@@ -60,10 +60,10 @@
       "agreeButton": "I have read and agree to all the terms",
       "footerNotRead": "Please scroll to the end of the terms before confirming",
       "footerRead": "You've reviewed all the terms",
-      "intro": "This \"Usage Notice and Disclaimer\" (the \"Notice\") is an agreement between you and the authors and contributors of the ARTEX project regarding your use of this software. Please read and fully understand each article carefully before use, paying particular attention to the disclaimer, limitation-of-liability, and prohibition clauses marked in bold or in colored blocks.",
+      "intro": "This \"Usage Notice and Disclaimer\" (the \"Notice\") is an agreement between you and the authors and contributors of the VeryForge project regarding your use of this software. Please read and fully understand each article carefully before use, paying particular attention to the disclaimer, limitation-of-liability, and prohibition clauses marked in bold or in colored blocks.",
       "introEmphasis": "The moment you download, install, access, or in any way use this software, you are deemed to have read and understood all of this Notice and to agree to and be bound by all of it.",
       "meta": "Version v1.0 · Effective 2026-09-18 · Please read all the terms below to the end before logging in",
-      "title": "ARTEX Usage Notice and Disclaimer"
+      "title": "VeryForge Usage Notice and Disclaimer"
     }
   },
   "dashboard": {
@@ -2131,7 +2131,7 @@
   },
   "changePasswordDialog": {
     "title": "Change password",
-    "description": "The username is fixed as <b>ARTEX</b>. You must first authenticate by entering your current password, and after changing the password, login Tokens already issued remain valid until they expire.",
+    "description": "The username is fixed as <b>VeryForge</b>. You must first authenticate by entering your current password, and after changing the password, login Tokens already issued remain valid until they expire.",
     "currentPassword": "Current password",
     "newPassword": "New password",
     "confirmPassword": "Confirm new password",
@@ -3202,19 +3202,19 @@
       "willDownloadSize": " ({size})",
       "willDownloadSuffix": ". It is replaced only after passing SHA256 verification and a smoke test; if either fails, the current version is kept automatically.",
       "upToDate": "You're already on the latest version.",
-      "dockerNote": "In a Docker environment, updating replaces only the program itself and does not update the image's tool chain such as playwright / nmap. Also, recreating the container with <code>docker compose up -d</code> reverts to the version bundled in the image. To upgrade the image as well, run <code>docker compose pull artex && docker compose up -d artex</code>.",
+      "dockerNote": "In a Docker environment, updating replaces only the program itself and does not update the image's tool chain such as playwright / nmap. Also, recreating the container with <code>docker compose up -d</code> reverts to the version bundled in the image. To upgrade the image as well, run <code>docker compose pull veryforge && docker compose up -d veryforge</code>.",
       "restarting": "Restarting and applying the new version. Please wait (the page will refresh automatically)…",
       "check": "Check for updates",
       "updateToVersion": "Update to {latest}",
       "updateNow": "Update now",
       "rollback": "Roll back to the previous version",
-      "footer": "One-click update relies on the daemon script restarting the program. Start ARTEX with <code>start.sh</code> (<code>start.bat</code> on Windows). If you run the artex binary directly, it won't restart automatically after the program exits.",
+      "footer": "One-click update relies on the daemon script restarting the program. Start VeryForge with <code>start.sh</code> (<code>start.bat</code> on Windows). If you run the veryforge binary directly, it won't restart automatically after the program exits.",
       "toast": {
         "checkFailed": "Update check failed: {error}",
         "found": "Found new version {latest}",
         "upToDate": "You're already on the latest version",
         "updated": "Updated to {version}. Reloading the page",
-        "restartTimeout": "Timed out waiting for the service to restart. Check the backend logs or verify that artex was started with start.sh / start.bat.",
+        "restartTimeout": "Timed out waiting for the service to restart. Check the backend logs or verify that veryforge was started with start.sh / start.bat.",
         "updateFailed": "Update failed: {error}",
         "startFailed": "Failed to start the update: {error}",
         "rollbackSwitched": "Switched to the previous version. Restarting…",

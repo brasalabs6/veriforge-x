@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/brasalabs6/veriforge-x/db"
 )
 
 const maxWorkerMessageBytes = 64 << 10

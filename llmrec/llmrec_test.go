@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/transcript"
+	"github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/transcript"
 	"github.com/google/uuid"
 )
 
@@ -83,9 +83,9 @@ func (meteredStreamProvider) Stream(context.Context, llm.CompletionRequest) iter
 }
 
 func TestSideUsageRecordedOnceOnConsumerCancellation(t *testing.T) {
-	dsn := os.Getenv("ARTEX_PG_DSN")
+	dsn := os.Getenv("VERYFORGE_PG_DSN")
 	if dsn == "" {
-		t.Skip("requires isolated ARTEX_PG_DSN")
+		t.Skip("requires isolated VERYFORGE_PG_DSN")
 	}
 	pg, err := db.Open(dsn)
 	if err != nil {

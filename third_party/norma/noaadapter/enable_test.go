@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/norma/agentcore"
-	"github.com/Autumn-27/norma/compaction"
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/noa"
-	"github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/agentcore"
+	"github.com/brasalabs6/norma/compaction"
+	"github.com/brasalabs6/norma/harness"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/noa"
+	"github.com/brasalabs6/norma/tool"
 )
 
 func baseOptions() agentcore.Options {

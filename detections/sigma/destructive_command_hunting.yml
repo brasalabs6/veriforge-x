@@ -1,12 +1,12 @@
-title: Destructive Command Execution (ARTEX Guard-List Hunting)
+title: Destructive Command Execution (VeryForge Guard-List Hunting)
 id: f510564f-2958-4dc8-a188-3300a2f6f5a7
 status: experimental
 description: |
     Hunts for destructive shell and database commands on a host. The pattern set mirrors the
-    built-in deny rules the ARTEX guard ships with (db/db.go seed): because the guard blocks
+    built-in deny rules the VeryForge guard ships with (db/db.go seed): because the guard blocks
     these, they are the inverse image of the destructive actions an autonomous agent could
     attempt if the guard were disabled or bypassed. This is GENERIC destructive-command hunting
-    informed by that list, not an ARTEX-specific signature, and matches are expected from
+    informed by that list, not a VeryForge-specific signature, and matches are expected from
     legitimate administration. Tune and allow-list for your environment and treat a hit as a
     hunting lead, not a standalone alert. High-noise availability commands the guard also blocks
     (bare shutdown/reboot) are intentionally omitted here; hunt those separately. The database
@@ -14,10 +14,10 @@ description: |
     guard's wider DROP set (INDEX/VIEW/USER/ROLE/TABLESPACE), which alter structure or access
     rather than destroy data and are noisy in routine migrations.
 references:
-    - https://github.com/jiwoochris/artex-global/blob/main/docs/defense-ko.md
-    - https://github.com/jiwoochris/artex-global/blob/main/docs/defense-en.md
-    - https://github.com/jiwoochris/artex-global
-author: artex-global defense guide
+    - https://github.com/brasalabs6/veriforge-x/blob/main/docs/defense-ko.md
+    - https://github.com/brasalabs6/veriforge-x/blob/main/docs/defense-en.md
+    - https://github.com/brasalabs6/veriforge-x
+author: veriforge-x defense guide
 date: 2026-10-05
 tags:
     - attack.impact

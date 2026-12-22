@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/noa"
-	"github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/noa"
+	"github.com/brasalabs6/norma/tool"
 )
 
 // simAgent drives a scripted conversation through noa the way a real agent

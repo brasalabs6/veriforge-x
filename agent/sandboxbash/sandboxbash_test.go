@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/permission"
+	actool "github.com/brasalabs6/norma/tool"
 )
 
 // fakeKaliMCP emulates the REST surface of kali-mcp v0.2's sandbox
@@ -346,7 +346,7 @@ func TestReleaseDeletesSandbox(t *testing.T) {
 	}
 }
 
-// TestTaskIDContract: artex is the producer of the task-<N> identity. Ensure
+// TestTaskIDContract: veryforge is the producer of the task-<N> identity. Ensure
 // sends it verbatim in the POST body and Release/Exec use it in the path, so
 // the orchestrator (which normalizes proxyUser) receives exactly "task-42" —
 // never "task-task-42" from this side.

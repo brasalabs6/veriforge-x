@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sidequestion"
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/brasalabs6/veriforge-x/agent"
+	"github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/veriforge-x/sidequestion"
+	"github.com/brasalabs6/norma/harness"
+	"github.com/brasalabs6/norma/llm"
 )
 
 type sideHTTPProvider struct {

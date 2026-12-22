@@ -11,14 +11,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/norma/agentcore"
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
-	"github.com/Autumn-27/norma/transcript"
+	"github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/veriforge-x/intercept"
+	"github.com/brasalabs6/norma/agentcore"
+	"github.com/brasalabs6/norma/harness"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/permission"
+	actool "github.com/brasalabs6/norma/tool"
+	"github.com/brasalabs6/norma/transcript"
 )
 
 // Worker is an LLM work agent (docs §4.4): it claims ONE intent, completes it
@@ -106,7 +106,7 @@ func WorkerSessionID(explorationID, intentID int64) string {
 	return fmt.Sprintf("exp%d-worker-i%d", explorationID, intentID)
 }
 
-const workerChatMarkerPrefix = "<!-- ARTEX_WORKER_CHAT:"
+const workerChatMarkerPrefix = "<!-- VERYFORGE_WORKER_CHAT:"
 
 func workerChatMarker(requestID string) string {
 	return workerChatMarkerPrefix + requestID + " -->"
@@ -235,12 +235,12 @@ func (w *Worker) SetWebSearch(o WebSearchOpts) { w.webSearch = o }
 //
 // The identity is applied only when a MITM CA is present, i.e. when the proxy in
 // front of the tools is the recording MITM. With capture off the proxy is the
-// global egress proxy itself, which never sees a CONNECT the ARTEX could label,
+// global egress proxy itself, which never sees a CONNECT the VeryForge could label,
 // and rewriting its URL would corrupt credentials a SOCKS5 egress needs.
 //
 // A socks5:// egress proxy is emitted as socks5h:// (F9): curl resolves the
 // target hostname LOCALLY for socks5 and only delegates resolution to the proxy
-// for socks5h, so the plain scheme leaks the target name to the ARTEX host's
+// for socks5h, so the plain scheme leaks the target name to the VeryForge host's
 // resolver. Credentials and host are preserved; http/https are untouched.
 // Empty proxyAddr → nil (direct, unchanged env).
 func proxyEnv(proxyAddr, caCert string, taskID int64) []string {
@@ -457,9 +457,9 @@ func (w *Worker) execute(ctx context.Context, name string, taskID int64, as *db.
 			base = replaceTool(base, "Bash", sbx)
 		}
 		// Sandbox mode closes the native shell paths: shell_open/shell_send/...
-		// run a PTY via exec.Command on the ARTEX host, and Monitor/background
+		// run a PTY via exec.Command on the VeryForge host, and Monitor/background
 		// tasks spawn native bash via Manager.Spawn. Neither goes through the
-		// Kali sandbox, so with ARTEX_SANDBOX_FALLBACK=0 they would be a
+		// Kali sandbox, so with VERYFORGE_SANDBOX_FALLBACK=0 they would be a
 		// host-execution bypass. Drop them from the tool set and disable the
 		// SDK background-task injection for this run.
 		base = dropTools(base, "shell_open", "shell_send", "shell_read", "shell_close", "shell_list")
@@ -563,7 +563,7 @@ func (w *Worker) execute(ctx context.Context, name string, taskID int64, as *db.
 		NonStreaming:  w.nonStreaming(),                       // 该 profile 选非流式时走 Provider.Complete
 		MaxTokens:     w.maxTokens(),                          // 0 = 不发上限,由服务端默认值决定
 		// Sandbox mode: no native background tasks (Monitor/TaskOutput/... spawn
-		// bash on the ARTEX host via Manager.Spawn, outside the Kali sandbox).
+		// bash on the VeryForge host via Manager.Spawn, outside the Kali sandbox).
 		DisableBackgroundTasks: w.sandbox.Enabled(),
 	}
 	if hooks != nil { // typed-nil guard: only set when concrete (avoids harness panic)

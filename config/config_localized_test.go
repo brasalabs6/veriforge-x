@@ -18,14 +18,14 @@ func assertEnglish(t *testing.T, label, s string) {
 }
 
 // TestPostgresDSNErrorIsEnglish pins the startup message to English whatever
-// ARTEX_LANG says. When neither ARTEX_PG_DSN nor a config file supplies a database,
+// VERYFORGE_LANG says. When neither VERYFORGE_PG_DSN nor a config file supplies a database,
 // PostgresDSN returns an error that propagates verbatim to the
-// `log.Fatalf("open stores: %v", err)` in cmd/artex/main.go.
+// `log.Fatalf("open stores: %v", err)` in cmd/veryforge/main.go.
 func TestPostgresDSNErrorIsEnglish(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("ARTEX_PG_DSN", "")
-	t.Setenv("ARTEX_CONFIG", filepath.Join(dir, "nope.json"))
-	t.Setenv("ARTEX_LANG", "ko")
+	t.Setenv("VERYFORGE_PG_DSN", "")
+	t.Setenv("VERYFORGE_CONFIG", filepath.Join(dir, "nope.json"))
+	t.Setenv("VERYFORGE_LANG", "ko")
 
 	_, _, err := PostgresDSN()
 	if err == nil {
@@ -34,7 +34,7 @@ func TestPostgresDSNErrorIsEnglish(t *testing.T) {
 	assertEnglish(t, "startup error", err.Error())
 
 	// The identifiers an operator must act on stay verbatim.
-	for _, want := range []string{"ARTEX_PG_DSN", "database", "dsn", "host/user/dbname"} {
+	for _, want := range []string{"VERYFORGE_PG_DSN", "database", "dsn", "host/user/dbname"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("startup error should keep identifier %q verbatim: %q", want, err.Error())
 		}
@@ -42,15 +42,15 @@ func TestPostgresDSNErrorIsEnglish(t *testing.T) {
 }
 
 // TestPostgresDSNSourceIsEnglish pins the three source labels, which only reach
-// the startup log, to English whatever ARTEX_LANG says.
+// the startup log, to English whatever VERYFORGE_LANG says.
 func TestPostgresDSNSourceIsEnglish(t *testing.T) {
 	dir := t.TempDir()
 	cfgPath := filepath.Join(dir, "config.json")
-	t.Setenv("ARTEX_LANG", "ko")
+	t.Setenv("VERYFORGE_LANG", "ko")
 
 	// env source
-	t.Setenv("ARTEX_CONFIG", filepath.Join(dir, "nope.json"))
-	t.Setenv("ARTEX_PG_DSN", "postgres://envwins/x")
+	t.Setenv("VERYFORGE_CONFIG", filepath.Join(dir, "nope.json"))
+	t.Setenv("VERYFORGE_PG_DSN", "postgres://envwins/x")
 	if _, source, err := PostgresDSN(); err != nil {
 		t.Fatalf("env source: %v", err)
 	} else {
@@ -58,11 +58,11 @@ func TestPostgresDSNSourceIsEnglish(t *testing.T) {
 	}
 
 	// config file dsn source
-	t.Setenv("ARTEX_PG_DSN", "")
+	t.Setenv("VERYFORGE_PG_DSN", "")
 	if err := os.WriteFile(cfgPath, []byte(`{"database":{"dsn":"postgres://full/dsn"}}`), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("ARTEX_CONFIG", cfgPath)
+	t.Setenv("VERYFORGE_CONFIG", cfgPath)
 	if _, source, err := PostgresDSN(); err != nil {
 		t.Fatalf("dsn source: %v", err)
 	} else {

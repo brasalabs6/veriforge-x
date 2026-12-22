@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/brasalabs6/veriforge-x/db"
 )
 
 // maxChatUpload caps a single chat-attachment upload request (memory + spill).

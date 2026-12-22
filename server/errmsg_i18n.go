@@ -1,6 +1,6 @@
 package server
 
-import "github.com/Autumn-27/artex/config"
+import "github.com/brasalabs6/veriforge-x/config"
 
 // 사용자 대면 백엔드 메시지(한국어 원문)를 활성 출력 언어로 치환하는 카탈로그. 이 저장소의
 // writeErr 응답 문구·일부 writeJSON 에러 필드는 한국어 상수·리터럴로 작성되어 있다(F3b/F34).
@@ -26,7 +26,7 @@ func trMsg(ko string) string {
 }
 
 // loadOutputLanguage resolves the user-facing output language from the source of
-// truth: the runtime setting (settings table) over config.Language() (ARTEX_LANG >
+// truth: the runtime setting (settings table) over config.Language() (VERYFORGE_LANG >
 // config file > ko). Call it only to (re)fill the cache; it does a DB query and a
 // config file read.
 func (s *Server) loadOutputLanguage() string {

@@ -11,11 +11,11 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/permission"
-	"github.com/Autumn-27/norma/subagent"
-	"github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/harness"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/permission"
+	"github.com/brasalabs6/norma/subagent"
+	"github.com/brasalabs6/norma/tool"
 )
 
 // DefaultWorkerPrompt is the default system prompt for worker subagents.

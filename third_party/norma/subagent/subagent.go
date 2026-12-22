@@ -10,11 +10,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/permission"
-	"github.com/Autumn-27/norma/tool"
-	"github.com/Autumn-27/norma/transcript"
+	"github.com/brasalabs6/norma/harness"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/permission"
+	"github.com/brasalabs6/norma/tool"
+	"github.com/brasalabs6/norma/transcript"
 )
 
 // Definition configures a named subagent (FR-09.1).

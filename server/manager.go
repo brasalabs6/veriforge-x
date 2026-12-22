@@ -14,13 +14,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	pgdb "github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/enrich"
-	"github.com/Autumn-27/artex/guard"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/traffic"
-	actool "github.com/Autumn-27/norma/tool"
+	actool "github.com/brasalabs6/norma/tool"
+	"github.com/brasalabs6/veriforge-x/agent"
+	pgdb "github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/veriforge-x/enrich"
+	"github.com/brasalabs6/veriforge-x/guard"
+	"github.com/brasalabs6/veriforge-x/intercept"
+	"github.com/brasalabs6/veriforge-x/traffic"
 )
 
 // Task is one engagement: a description + goal + its own exploration store,
@@ -246,7 +246,7 @@ type Manager struct {
 	// injected into agent bash env / WebFetch directly. See ProxyAddr.
 	globalProxy string
 	// sandbox is the worker's Kali-sandbox Bash config (kali-mcp K2), read
-	// once at boot from the ARTEX_SANDBOX_* envs. Zero value = off.
+	// once at boot from the VERYFORGE_SANDBOX_* envs. Zero value = off.
 	sandbox agent.SandboxConfig
 }
 
@@ -279,7 +279,7 @@ const (
 	// 每 run 读一次,切换只影响之后启动的 run。
 	settingNoaCompaction = "noa_compaction"
 	// settingOutputLanguage 는 사용자 대면 출력 언어("en"/"ko"/"zh"/"es")의 런타임 값이다.
-	// 비어 있으면 config.Language()(ARTEX_LANG·설정 파일·기본값 한국어)로 떨어진다. 에이전트
+	// 비어 있으면 config.Language()(VERYFORGE_LANG·설정 파일·기본값 한국어)로 떨어진다. 에이전트
 	// 출력 언어(langDirective)와 백엔드 메시지 카탈로그가 모두 이 값을 따른다.
 	settingOutputLanguage = "output_language"
 	// defaultWebSearchBackend is used when web search is on but no backend was picked.
@@ -389,7 +389,7 @@ func NewManager(dir, proxyAddr string) (*Manager, error) {
 	}
 	m := &Manager{dir: dir, pg: pg, assets: pg.Assets(), tasks: map[string]*Task{}, interceptor: intercept.New(pg), sandbox: sandboxConfigFromEnv()}
 	if cfg := m.sandbox; cfg.Enabled() {
-		log.Printf("[sandbox] worker Bash → Kali sandbox via %s (fallback %v)", cfg.BaseURL, cfg.Fallback)
+		log.Printf("[sandbox] worker Bash -> Kali sandbox via %s (fallback %v)", cfg.BaseURL, cfg.Fallback)
 	}
 	if proxyAddr != "" {
 		tr, err := traffic.Open(filepath.Join(dir, "traffic"), proxyAddr)
@@ -833,7 +833,7 @@ func (m *Manager) warnIfEgressExposed() {
 	exposed := m.trafficOn && m.globalProxy == ""
 	m.mu.RUnlock()
 	if exposed {
-		log.Printf("[EGRESS] WARN: traffic capture is ON but no global proxy is set — recorded requests carry the server's real IP. Configure a global proxy (http/https/socks5h) to anonymize egress.")
+		log.Printf("[EGRESS] WARN: traffic capture is ON but no global proxy is set - recorded requests carry the server's real IP. Configure a global proxy (http/https/socks5h) to anonymize egress.")
 	}
 }
 

@@ -59,7 +59,7 @@ fi
 
 # A third gate, not a suite: the defense guide's inline Sigma template consistency
 # check. That template is prose outside detections/sigma/ (a generic behavioural
-# rule, not grounded in ARTEX source), so no per-suite test re-runs the facts the
+# rule, not grounded in VeryForge source), so no per-suite test re-runs the facts the
 # guide states about it. This gate does — sigma check, the splunk/eql/loki
 # conversions, the lucene/kusto rejection, and ko/en rule-body parity — so it stays
 # out of SUITES and the harness-sync registry like the two gates above (see
@@ -87,7 +87,7 @@ if [ "$harness_fail" -ne 0 ]; then
   printf '  FAIL  harness sync (run-all.sh / CI / directories out of sync: see above)\n'
 fi
 if [ "$triage_fail" -ne 0 ]; then
-  printf '  FAIL  triage self-test (detections/triage/artex_host_triage.py --self-test: see above)\n'
+  printf '  FAIL  triage self-test (detections/triage/veryforge_host_triage.py --self-test: see above)\n'
 fi
 if [ "$template_fail" -ne 0 ]; then
   printf '  FAIL  defense template consistency (check-defense-template.sh: see above)\n'

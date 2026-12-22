@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/agent"
+	"github.com/brasalabs6/veriforge-x/agent"
 )
 
 func TestShutdownContextPreservesNamedCause(t *testing.T) {

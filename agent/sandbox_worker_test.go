@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/llm"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/norma/llm"
+	actool "github.com/brasalabs6/norma/tool"
 )
 
 // sandboxFakeMCP emulates the kali-mcp sandbox REST surface for worker-level
@@ -463,8 +463,8 @@ func TestSandboxDegradedSiblingFallsBack(t *testing.T) {
 // TestWorkerSandboxDropsNativeShellTools: in sandbox mode the worker must not
 // receive the interactive-shell tools (shell_open/shell_send/...) nor the
 // background-task tools (Monitor/TaskOutput/...), because both spawn native
-// bash on the ARTEX host via exec.Command/Manager.Spawn, outside the Kali
-// sandbox — a host-execution bypass when ARTEX_SANDBOX_FALLBACK=0.
+// bash on the VeryForge host via exec.Command/Manager.Spawn, outside the Kali
+// sandbox — a host-execution bypass when VERYFORGE_SANDBOX_FALLBACK=0.
 func TestWorkerSandboxDropsNativeShellTools(t *testing.T) {
 	// Simulate the production wiring: ToolResolve re-injects the interactive
 	// shell tools AFTER the worker's base list (server/assembly.go does this

@@ -9,16 +9,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/agent/sandboxbash"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/veriforge-x/agent/sandboxbash"
+	actool "github.com/brasalabs6/norma/tool"
 )
 
 // SandboxConfig arms the worker's Kali-sandbox Bash replacement (kali-mcp
 // integration K2). Mode "kali" routes the worker's Bash tool into the task's
 // dedicated Kali sandbox via the kali-mcp orchestrator; any other value keeps
 // the native Bash (zero behavior change). Resolved once at server boot from
-// ARTEX_SANDBOX_MODE / ARTEX_KALI_MCP_URL / ARTEX_KALI_MCP_KEY /
-// ARTEX_SANDBOX_FALLBACK and injected per task worker.
+// VERYFORGE_SANDBOX_MODE / VERYFORGE_KALI_MCP_URL / VERYFORGE_KALI_MCP_KEY /
+// VERYFORGE_SANDBOX_FALLBACK and injected per task worker.
 type SandboxConfig struct {
 	Mode     string // "kali" | anything else = off
 	BaseURL  string // kali-mcp base URL (required in kali mode)
@@ -113,7 +113,7 @@ func replaceTool(tools []actool.CoreTool, name string, replacement actool.CoreTo
 
 // errSandboxUnavailable is the fail-closed error returned when the sandbox
 // cannot be established and fallback is disabled.
-var errSandboxUnavailable = errors.New("sandbox unavailable and ARTEX_SANDBOX_FALLBACK=0: refusing to run worker Bash on the host")
+var errSandboxUnavailable = errors.New("sandbox unavailable and VERYFORGE_SANDBOX_FALLBACK=0: refusing to run worker Bash on the host")
 
 // sandboxTaskID renders the per-task sandbox identity.
 func sandboxTaskID(taskID int64) string { return "task-" + strconv.FormatInt(taskID, 10) }

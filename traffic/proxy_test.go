@@ -10,7 +10,7 @@ func TestValidateProxyURL(t *testing.T) {
 		"socks5://user:pass@10.0.0.1:1080",
 		// F9: socks5h asks the proxy to resolve the target hostname, so the
 		// exit node does DNS — a local resolver would leak the target name
-		// from the ARTEX host. It must be accepted wherever socks5 is.
+		// from the VeryForge host. It must be accepted wherever socks5 is.
 		"socks5h://10.0.0.1:1080",
 		"socks5h://user:pass@10.0.0.1:1080",
 	}

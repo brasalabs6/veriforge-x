@@ -1,0 +1,27 @@
+title: VeryForge Self-Update Egress User-Agent
+id: e96380a3-2a34-4237-be2b-088ad9cc947d
+status: experimental
+description: |
+    Detects outbound (egress) HTTP requests whose User-Agent is "veryforge-selfupdate", used by the
+    VeryForge self-update routine when it queries code-repository hosts (for example GitHub releases)
+    for a newer binary. Seeing this User-Agent leave an internal host toward a code-hosting
+    service suggests a VeryForge binary is installed on that host. This is primarily an operator and
+    forensic indicator on a (possibly compromised relay) host, not a target-side signal.
+references:
+    - https://github.com/brasalabs6/veriforge-x/blob/main/docs/defense-ko.md
+    - https://github.com/brasalabs6/veriforge-x/blob/main/docs/defense-en.md
+    - https://github.com/brasalabs6/veriforge-x
+author: veriforge-x defense guide
+date: 2026-10-05
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: proxy
+detection:
+    selection:
+        c-useragent: 'veryforge-selfupdate'
+    condition: selection
+falsepositives:
+    - Unlikely; this User-Agent string is specific to the VeryForge self-update client.
+level: medium

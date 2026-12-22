@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/brasalabs6/veriforge-x/db"
 )
 
 // ---------- P3 agent triggers (사용자 지정 에이전트 전용) ----------

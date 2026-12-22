@@ -26,9 +26,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/transcript"
+	"github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/transcript"
 )
 
 // Compactor performs background cold-node compaction for many explorations.

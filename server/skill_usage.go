@@ -7,11 +7,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Autumn-27/norma/skill"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/skill"
+	actool "github.com/brasalabs6/norma/tool"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
+	"github.com/brasalabs6/veriforge-x/agent"
+	"github.com/brasalabs6/veriforge-x/db"
 )
 
 // maxLedgerSkillName caps the skill name stored for a MISS — that string comes

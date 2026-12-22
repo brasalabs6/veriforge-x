@@ -10,7 +10,7 @@ and the upstream tests are not.
 
 ## Why a fork
 
-The ARTEX MITM is the only component that sees inside the tunnels, so it is the
+The VeryForge MITM is the only component that sees inside the tunnels, so it is the
 one that must (a) tell the chainbox which task a tunnel belongs to and (b)
 record which egress route served it. Both facts live on the proxy-to-proxy hop:
 

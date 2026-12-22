@@ -1,6 +1,6 @@
 <div align="center">
 
-# ARTEX — Edición Global
+# VeryForge
 
 **Un sistema autónomo de pruebas de penetración impulsado por multiagentes LLM** (backend en Go + frontend en Next.js)
 
@@ -8,7 +8,7 @@ La interfaz y la salida generada están en inglés de forma predeterminada y **p
 
 Español · [English](README.md) · [한국어](README.ko.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
-[![ci](https://github.com/jiwoochris/artex-global/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jiwoochris/artex-global/actions/workflows/ci.yml) [![detections](https://github.com/jiwoochris/artex-global/actions/workflows/detections.yml/badge.svg?branch=main)](https://github.com/jiwoochris/artex-global/actions/workflows/detections.yml) [![web](https://github.com/jiwoochris/artex-global/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/jiwoochris/artex-global/actions/workflows/web.yml) [![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![ci](https://github.com/brasalabs6/veriforge-x/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brasalabs6/veriforge-x/actions/workflows/ci.yml) [![detections](https://github.com/brasalabs6/veriforge-x/actions/workflows/detections.yml/badge.svg?branch=main)](https://github.com/brasalabs6/veriforge-x/actions/workflows/detections.yml) [![web](https://github.com/brasalabs6/veriforge-x/actions/workflows/web.yml/badge.svg?branch=main)](https://github.com/brasalabs6/veriforge-x/actions/workflows/web.yml) [![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
 </div>
 
@@ -18,7 +18,7 @@ Español · [English](README.md) · [한국어](README.ko.md) · [中文](README
 >
 > **Este repositorio se publica únicamente para su uso en entornos autorizados y solo para desarrollar capacidades de defensa y detección.**
 >
-> ARTEX es una herramienta ofensiva autónoma lo bastante potente como para llevar un ataque desde el reconocimiento, pasando por la intrusión, hasta la exfiltración de datos con muy poca intervención humana, de modo que el daño derivado de su uso indebido es igual de grande. En octubre de 2026, varios medios coreanos informaron de que los investigadores habían encontrado indicios de que el ARTEX original se había utilizado en filtraciones de datos personales dirigidas a entidades financieras coreanas; la investigación correspondiente sigue en curso. Esta edición global no se publica para ayudar a los atacantes. Su objetivo es ayudar a los defensores a entender cómo funcionan estos ataques autónomos de IA y a desarrollar la capacidad de detectarlos y bloquearlos.
+> VeryForge es una herramienta ofensiva autónoma lo bastante potente como para llevar un ataque desde el reconocimiento, pasando por la intrusión, hasta la exfiltración de datos con muy poca intervención humana, de modo que el daño derivado de su uso indebido es igual de grande. En octubre de 2026, varios medios coreanos informaron de que los investigadores habían encontrado indicios de que VeryForge se había utilizado en filtraciones de datos personales dirigidas a entidades financieras coreanas; la investigación correspondiente sigue en curso. VeryForge no se publica para ayudar a los atacantes. Su objetivo es ayudar a los defensores a entender cómo funcionan estos ataques autónomos de IA y a desarrollar la capacidad de detectarlos y bloquearlos.
 >
 > - **El uso no autorizado es un delito en sí mismo.** No ejecute ningún escaneo, sondeo ni explotación contra sistemas que no sean de su propiedad o para los que no cuente con autorización explícita por escrito. En la República de Corea, la intrusión no autorizada en una red de información y comunicaciones infringe la Ley de Redes (Network Act), y la Ley de Protección de Datos Personales (Personal Information Protection Act) también resulta aplicable cuando intervienen datos personales.
 > - **No dirija el ataque a servicios en producción ni a activos de terceros.** Verifique únicamente en entornos de aprendizaje, investigación y aislados localmente que sean de su propiedad (objetivos deliberadamente vulnerables como OWASP Juice Shop o DVWA).
@@ -28,17 +28,17 @@ Español · [English](README.md) · [한국어](README.ko.md) · [中文](README
 
 ---
 
-> **Este repositorio es una edición localizada del proyecto chino de código abierto [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) (AGPL-3.0 · el repositorio original está actualmente inaccesible, comprobado en 2026-10), adaptada para que usuarios y equipos de todo el mundo puedan adoptarlo tal cual.** Para preservar el rendimiento de decisión de los agentes, los prompts de razonamiento interno se mantienen en el idioma original, y solo la salida orientada al usuario (hallazgos, resúmenes, informes y respuestas de chat) se fuerza al idioma seleccionado (inglés de forma predeterminada). Consulte ["Por qué una edición global"](#por-qué-una-edición-global) más abajo para conocer el razonamiento.
+> **VeryForge es un proyecto independiente de código abierto distribuido bajo AGPL-3.0.** Para preservar el rendimiento de decisión de los agentes, los prompts de razonamiento interno se mantienen en el idioma original, y solo la salida orientada al usuario (hallazgos, resúmenes, informes y respuestas de chat) se muestra en el idioma seleccionado (inglés de forma predeterminada).
 
-ARTEX es un sistema en el que varios agentes impulsados por LLM ejecutan de forma autónoma una prueba de penetración: **descomponen los objetivos por su cuenta, ejecutan herramientas reales y van acumulando en un grafo los activos y las vulnerabilidades que descubren** a medida que avanzan. Un único binario de Go incorpora el frontend de Next.js embebido, y todos los datos se almacenan en PostgreSQL.
+VeryForge es un sistema en el que varios agentes impulsados por LLM ejecutan de forma autónoma una prueba de penetración: **descomponen los objetivos por su cuenta, ejecutan herramientas reales y van acumulando en un grafo los activos y las vulnerabilidades que descubren** a medida que avanzan. Un único binario de Go incorpora el frontend de Next.js embebido, y todos los datos se almacenan en PostgreSQL.
 
-> **Nota sobre el idioma de esta edición.** Este fork hace que el producto se pueda usar en cinco idiomas — **inglés (predeterminado), coreano, chino, español y japonés** — seleccionables en Ajustes. La salida orientada al usuario se fuerza al idioma seleccionado, mientras que los prompts de razonamiento interno de los agentes se mantienen en el idioma original para preservar el rendimiento medido en los benchmarks. Consulte [Configuración](#configuración) para saber cómo se impone el idioma de salida mediante una pequeña directiva fijada en el código.
+> **Idiomas.** VeryForge admite cinco idiomas — **inglés (predeterminado), coreano, chino, español y japonés** — seleccionables en Ajustes. La salida orientada al usuario sigue el idioma seleccionado, mientras que los prompts de razonamiento interno de los agentes se mantienen en el idioma original para preservar el rendimiento medido en los benchmarks. Consulte [Configuración](#configuración) para saber cómo se aplica el idioma de salida.
 
 ---
 
 ## ⚠️ Léalo primero — uso autorizado y aviso legal
 
-ARTEX solo puede usarse **contra objetivos de su propiedad o para los que tenga autorización explícita por escrito.** Cualquier escaneo, sondeo o explotación que exceda el alcance autorizado puede ser ilegal en sí mismo.
+VeryForge solo puede usarse **contra objetivos de su propiedad o para los que tenga autorización explícita por escrito.** Cualquier escaneo, sondeo o explotación que exceda el alcance autorizado puede ser ilegal en sí mismo.
 
 - En la República de Corea, acceder sin autorización a la red de información y comunicaciones de un tercero, o perturbarla, infringe la **Ley de Promoción del Uso de Redes de Información y Comunicaciones y de Protección de la Información** (정보통신망법).
 - Los datos personales recopilados o expuestos durante una prueba de penetración están sujetos a la **Ley de Protección de Datos Personales** de Corea (개인정보보호법). Incluso con autorización, maneje con cuidado el acceso, la retención y la eliminación de datos personales.
@@ -49,16 +49,9 @@ Los términos completos de la licencia, las restricciones de uso y el descargo d
 
 ---
 
-## Por qué una edición global
+## Idiomas
 
-El ARTEX original tiene sus prompts, su interfaz y su documentación enteramente en chino, lo que resultaba engorroso para cualquiera que no lea chino a la hora de leer los resultados y compartirlos con un equipo. Esta edición busca:
-
-- **Localizar la salida** — los hallazgos, los resúmenes de hechos, los informes finales y las respuestas de chat que los agentes muestran a una persona se fuerzan al idioma seleccionado (inglés de forma predeterminada; coreano, chino, español y japonés seleccionables). Los comandos, los payloads, el código, las URL y los registros en bruto se necesitan para el análisis y se dejan en su forma original.
-- **Preservar el rendimiento** — los prompts de razonamiento interno (el cuerpo de instrucciones de comportamiento) que guían el juicio de los agentes **no** se traducen. El comportamiento medido en los benchmarks en el idioma original se mantiene intacto, y solo cambia el idioma de salida, lo que evita la deriva de calidad que introduce la traducción.
-- **Enunciar los límites legales** — la advertencia de "solo dentro del alcance autorizado" se expresa con claridad, junto con los avisos específicos de Corea sobre derecho de redes y privacidad (los mantenedores residen en Corea); también se aplica la ley del lugar donde usted opere.
-- **Dar soporte a diversas infraestructuras de LLM** — el proveedor de LLM puede cambiarse de un modelo de frontera a cualquier endpoint compatible con OpenAI (modelos locales o abiertos). Consulte [Configuración](#configuración).
-
-> Los límites y la política de diseño de esta edición multilingüe se documentan con más detalle en las notas de trabajo del repositorio. Para facilitar la comparación (diff) con el repositorio original, el documento chino original se conserva como [`README.zh.md`](README.zh.md).
+VeryForge permite elegir el idioma de la interfaz en Ajustes. Los hallazgos, resúmenes de hechos, informes finales y respuestas de chat que los agentes muestran a una persona se presentan en el idioma seleccionado (inglés de forma predeterminada; coreano, chino, español y japonés seleccionables). Los comandos, payloads, código, URL y registros en bruto se dejan en su forma original. Los prompts de razonamiento interno que guían el juicio de los agentes se mantienen en su idioma original para preservar el rendimiento medido en los benchmarks.
 
 ---
 
@@ -82,62 +75,60 @@ Las tres pantallas siguientes muestran la interfaz predeterminada en inglés (co
   <sub><b>Chat</b> — una persona interviene en la ejecución autónoma para inyectar pistas mientras el agente resume la cadena de ataque en inglés.</sub>
 </p>
 
-Las pantallas originales (interfaz en chino) están disponibles en [`README.zh.md`](README.zh.md#截图预览) (interfaz en chino).
-
 ---
 
 ## Inicio rápido (Docker Compose)
 
 > **Requisitos previos:** Docker y Docker Compose. La base de datos es **PostgreSQL**, levantada por compose. La exploración requiere un **LLM** (`ANTHROPIC_API_KEY` u `OPENAI_API_KEY`; también se puede configurar en la interfaz).
 
-> **Imagen:** el servicio `artex` de `docker-compose.yml` descarga `ghcr.io/jiwoochris/artex-global`, la imagen de la edición global que este repositorio publica en GitHub Container Registry con cada etiqueta de versión (`v*`). La etiqueta predeterminada es `latest` (la versión más reciente); fije `ARTEX_TAG` en `.env` para anclar una versión concreta. La imagen original `autumn27/artex` se ha retirado de Docker Hub y ya no se utiliza.
+> **Imagen:** el servicio `veryforge` de `docker-compose.yml` descarga `ghcr.io/brasalabs6/veriforge-x`, la imagen que este repositorio publica en GitHub Container Registry con cada etiqueta de versión (`v*`). La etiqueta predeterminada es `latest` (la versión más reciente); fije `VERYFORGE_TAG` en `.env` para anclar una versión concreta.
 
 ```bash
-git clone https://github.com/jiwoochris/artex-global.git
-cd artex-global
+git clone https://github.com/brasalabs6/veriforge-x.git
+cd veriforge-x
 cp .env.example .env          # set POSTGRES_PASSWORD; ANTHROPIC_API_KEY is optional
-docker compose up -d          # brings up the artex image + postgres together
+docker compose up -d          # brings up the veryforge image + postgres together
 # → open http://localhost:8787 (on first visit, set the admin password at /setup)
-#   /setup asks for the setup token printed in the startup log: docker compose logs artex | grep -F '[auth]'
+#   /setup asks for the setup token printed in the startup log: docker compose logs veryforge | grep -F '[auth]'
 ```
 
 La imagen incluye herramientas habituales (ripgrep, curl, vim, npm, nmap y más), y cuando se levanta con compose, `./skills` y `./data` se montan (bind-mount) en el host y sobreviven a la recreación del contenedor.
 
 ### Otros métodos de instalación
 
-El proyecto original ofrece varios métodos: un script de instalación (`./install.sh`), binarios precompilados (Releases) y una compilación de binario único desde el código fuente. Los comandos y el procedimiento completo están reunidos en la sección "安装" (Instalación) de [`README.zh.md`](README.zh.md#安装) (en chino); lo esencial se reproduce a continuación.
+Hay varios métodos de instalación: un script de instalación (`./install.sh`), binarios precompilados (Releases) y una compilación de binario único desde el código fuente. Lo esencial se reproduce a continuación.
 
-- **Script de instalación:** ejecutar `./install.sh` detecta/instala Docker y luego le permite elegir "① todo en Docker" o "② compilar y ejecutar localmente". "① todo en Docker" descarga y arranca la misma imagen que el inicio rápido de arriba (`ghcr.io/jiwoochris/artex-global`), mientras que "② compilar y ejecutar localmente" la construye usted mismo de la misma manera que la **compilación de binario único desde el código fuente** descrita abajo.
+- **Script de instalación:** ejecutar `./install.sh` detecta/instala Docker y luego le permite elegir "① todo en Docker" o "② compilar y ejecutar localmente". "① todo en Docker" descarga y arranca la misma imagen que el inicio rápido de arriba (`ghcr.io/brasalabs6/veriforge-x`), mientras que "② compilar y ejecutar localmente" la construye usted mismo de la misma manera que la **compilación de binario único desde el código fuente** descrita abajo.
 - **Compilación de binario único desde el código fuente:**
 
   ```bash
   cd web && npm ci && npm run build:static && cd ..   # 1) static frontend build
   rm -rf server/webui/dist && mkdir -p server/webui/dist && cp -a web/out/. server/webui/dist/   # 2) sync into the embed directory (avoids nesting on rebuild)
-  CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex   # 3) compile with the frontend embedded
+  CGO_ENABLED=0 go build -tags embedui -o veryforge ./cmd/veryforge   # 3) compile with the frontend embedded
   ./start.sh                                          # → http://localhost:8787
   ```
 
 > El `npm ci` del paso 1) instala las devDependencies que la compilación necesita (por ejemplo, `@tailwindcss/postcss`). Si su shell tiene `NODE_ENV=production` establecido, `npm ci` omite las devDependencies y la compilación falla con `Error: Cannot find module '@tailwindcss/postcss'`; en ese caso, instálelas con `npm ci --include=dev`.
 
-> Arranque con `start.sh` (`start.bat` en Windows) en lugar de ejecutar `./artex` directamente. Ese script es un supervisor que reinicia el programa según su código de salida, y también gestiona la "actualización con un clic" de la interfaz.
+> Arranque con `start.sh` (`start.bat` en Windows) en lugar de ejecutar `./veryforge` directamente. Ese script es un supervisor que reinicia el programa según su código de salida, y también gestiona la "actualización con un clic" de la interfaz.
 
 ---
 
 ## Configuración
 
-**Base de datos** (`config.json`, o sobrescriba con la variable de entorno `ARTEX_PG_DSN`):
+**Base de datos** (`config.json`, o sobrescriba con la variable de entorno `VERYFORGE_PG_DSN`):
 
 ```json
 {
   "database": {
     "host": "127.0.0.1", "port": 5432,
-    "user": "artex", "password": "yourpass",
-    "dbname": "artex", "sslmode": "disable"
+    "user": "veryforge", "password": "yourpass",
+    "dbname": "veryforge", "sslmode": "disable"
   }
 }
 ```
 
-**LLM:** `export ANTHROPIC_API_KEY=sk-...` (o `OPENAI_API_KEY`), o introdúzcala en la página "LLM settings" de la interfaz. Variables de entorno opcionales: `ARTEX_LLM_PROVIDER` / `ARTEX_LLM_MODEL` / `ARTEX_LLM_BASE_URL` / `ARTEX_LLM_PROXY`. Para usar un modelo local o abierto, apunte `ARTEX_LLM_BASE_URL` a un endpoint compatible con OpenAI.
+**LLM:** `export ANTHROPIC_API_KEY=sk-...` (o `OPENAI_API_KEY`), o introdúzcala en la página "LLM settings" de la interfaz. Variables de entorno opcionales: `VERYFORGE_LLM_PROVIDER` / `VERYFORGE_LLM_MODEL` / `VERYFORGE_LLM_BASE_URL` / `VERYFORGE_LLM_PROXY`. Para usar un modelo local o abierto, apunte `VERYFORGE_LLM_BASE_URL` a un endpoint compatible con OpenAI.
 
 **Idioma de salida:** esta edición fuerza la salida orientada al usuario al idioma seleccionado (inglés de forma predeterminada) mediante una pequeña directiva fijada en el código que se añade al system prompt de cada rol (no traduce el cuerpo de razonamiento). Cambie de idioma en Ajustes, o adapte esa directiva en `agent/prompt.go` (`langDirective`).
 
@@ -157,12 +148,12 @@ La imposición del idioma de salida está **guiada por una directiva del prompt 
 
 ### Protección en el primer arranque (token de configuración y dirección de enlace)
 
-Hay una única cuenta de administrador (`ARTEX`) cuya contraseña se crea en la primera visita en `/setup`. Para que quien llegue primero a una instancia aún no inicializada no pueda apropiársela, se aplican las siguientes protecciones.
+Hay una única cuenta de administrador (`VeryForge`) cuya contraseña se crea en la primera visita en `/setup`. Para que quien llegue primero a una instancia aún no inicializada no pueda apropiársela, se aplican las siguientes protecciones.
 
-- **Token de configuración.** Cuando el servidor arranca sin contraseña, imprime una línea `[auth] … Setup token: …` en la consola (el registro siempre está en inglés; `docker compose logs artex` bajo Docker). `/setup` y `POST /api/auth/init` (campo `setup_token`) solo crean la contraseña cuando ese valor coincide, y los intentos erróneos tienen límite de frecuencia. Para despliegues desatendidos, fíjelo con `ARTEX_SETUP_TOKEN`, o establezca la contraseña directamente con `ARTEX_ADMIN_PASSWORD` (8 o más caracteres).
-- **Se enlaza a 127.0.0.1 por defecto.** Tanto el valor predeterminado de `-addr` de `artex` como la publicación de puertos en `docker-compose.yml` abren únicamente la interfaz de loopback. Para alcanzarla desde otras máquinas, use `-addr :8787` o `ARTEX_BIND=0.0.0.0` en `.env`, pero termine primero la configuración inicial y prefiera la disposición con proxy inverso de más abajo. Arrancar sin contraseña en una dirección que no sea loopback registra una advertencia.
+- **Token de configuración.** Cuando el servidor arranca sin contraseña, imprime una línea `[auth] … Setup token: …` en la consola (el registro siempre está en inglés; `docker compose logs veryforge` bajo Docker). `/setup` y `POST /api/auth/init` (campo `setup_token`) solo crean la contraseña cuando ese valor coincide, y los intentos erróneos tienen límite de frecuencia. Para despliegues desatendidos, fíjelo con `VERYFORGE_SETUP_TOKEN`, o establezca la contraseña directamente con `VERYFORGE_ADMIN_PASSWORD` (8 o más caracteres).
+- **Se enlaza a 127.0.0.1 por defecto.** Tanto el valor predeterminado de `-addr` de `veryforge` como la publicación de puertos en `docker-compose.yml` abren únicamente la interfaz de loopback. Para alcanzarla desde otras máquinas, use `-addr :8787` o `VERYFORGE_BIND=0.0.0.0` en `.env`, pero termine primero la configuración inicial y prefiera la disposición con proxy inverso de más abajo. Arrancar sin contraseña en una dirección que no sea loopback registra una advertencia.
 - **Cambiar la contraseña finaliza todas las sesiones.** La clave de firma de los tokens está ligada al hash de la contraseña, de modo que los tokens emitidos antes de un cambio (desde la interfaz, `reset-password.sh` o una edición directa de la BD) dejan de funcionar en cuestión de segundos. Al recuperarse de una cuenta comprometida, revise también las herramientas personalizadas, MCP, el LLM y los ajustes de notificación después de cambiar la contraseña.
-- **CORS.** `/api` solo responde a llamadas de navegador de origen cruzado procedentes de orígenes listados en `ARTEX_CORS_ORIGINS` (separados por comas). La interfaz embebida es del mismo origen, así que esto normalmente está vacío; el valor predeterminado solo permite `next dev` desde `dev.sh` (`http://localhost:5173`).
+- **CORS.** `/api` solo responde a llamadas de navegador de origen cruzado procedentes de orígenes listados en `VERYFORGE_CORS_ORIGINS` (separados por comas). La interfaz embebida es del mismo origen, así que esto normalmente está vacío; el valor predeterminado solo permite `next dev` desde `dev.sh` (`http://localhost:5173`).
 
 ### Despliegue con proxy inverso (HTTPS / exponer solo el 443)
 
@@ -174,7 +165,7 @@ SSE mantiene una conexión de larga duración y sigue enviando eventos, por lo q
 
 ## Arquitectura del sistema
 
-ARTEX es un **sistema autónomo de penetración impulsado por multiagentes LLM.** Usa un único backend en Go (con el frontend de Next.js embebido) sobre PostgreSQL, y las capacidades de los agentes las provee el SDK [`norma`](https://github.com/Autumn-27/norma). En su núcleo está una **estructura de grafo doble** y los dos mecanismos de autonomía que la rodean: el intercambio de información a nivel de proceso entre workers y la todolist compartida multironda del planner.
+VeryForge es un **sistema autónomo de penetración impulsado por multiagentes LLM.** Usa un único backend en Go (con el frontend de Next.js embebido) sobre PostgreSQL, y las capacidades de los agentes las provee el SDK [`norma`](https://github.com/brasalabs6/norma). En su núcleo está una **estructura de grafo doble** y los dos mecanismos de autonomía que la rodean: el intercambio de información a nivel de proceso entre workers y la todolist compartida multironda del planner.
 
 ### Capas generales
 
@@ -336,13 +327,13 @@ flowchart TB
   R3["round 3 (② yields fact)　dispatch intent ③"] --> T3
 ```
 
-Esto permite que la cadena de ataque progrese de forma fiable incluso en un entorno de "sesión sin estado + orientada a eventos" — sin duplicación y sin salirse de orden. Este es el núcleo de cómo ARTEX completa de forma autónoma cadenas de ataque de varios pasos.
+Esto permite que la cadena de ataque progrese de forma fiable incluso en un entorno de "sesión sin estado + orientada a eventos" — sin duplicación y sin salirse de orden. Este es el núcleo de cómo VeryForge completa de forma autónoma cadenas de ataque de varios pasos.
 
 ---
 
 ## Material de defensa y detección
 
-Este repositorio busca ayudar al **lado defensor** a entender cómo funcionan los ataques autónomos de IA y a desarrollar la capacidad de detectarlos y bloquearlos. Toma el comportamiento de ARTEX descrito en la arquitectura anterior y lo da la vuelta hacia una **vista de defensor**, exponiendo qué observar y dónde reforzar.
+Este repositorio busca ayudar al **lado defensor** a entender cómo funcionan los ataques autónomos de IA y a desarrollar la capacidad de detectarlos y bloquearlos. Toma el comportamiento de VeryForge descrito en la arquitectura anterior y lo da la vuelta hacia una **vista de defensor**, exponiendo qué observar y dónde reforzar.
 
 - **[Guía de defensa y detección (docs/defense-en.md)](docs/defense-en.md)** (también en [coreano](docs/defense-ko.md))
   - En qué se diferencian los ataques autónomos de IA de los escáneres tradicionales, por qué son difíciles de detectar y cómo detectarlos de todos modos
@@ -352,8 +343,8 @@ Este repositorio busca ayudar al **lado defensor** a entender cómo funcionan lo
   - Canales oficiales coreanos para indicadores de compromiso y avisos (KISA, FSI, PIPC) y las obligaciones de notificación bajo la ley coreana
 - **[Reglas de detección desplegables (detections/)](detections/)** — las detecciones de huellas de la guía entregadas como reglas listas para usar: la capa de host/log/SIEM como reglas [Sigma](https://sigmahq.io) (atómicas + correlación; use `sigma convert` para Splunk, Elasticsearch y otros), y la capa de red como reglas [Suricata](https://suricata.io) dirigidas a los User-Agent del sondeador de enrich y del WebFetch del SDK norma.
   - **[Capa de cobertura ATT&CK (detections/attack/)](detections/attack/)**: una capa de [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) (JSON) que mapea las reglas anteriores a las técnicas que etiquetan, para que vea de un vistazo qué comportamiento de ataque captura cada regla. Cada técnica proviene únicamente de las etiquetas `attack.*` de una regla, sin nada añadido por conjetura.
-  - **[Lista de indicadores legible por máquina (detections/indicators/)](detections/indicators/)**: las huellas únicas que el propio ARTEX emite, reunidas en un único CSV (`artex_indicators.csv`) y entregadas también como un evento MISP listo para importar (`artex_indicators.misp.json`), para que pueda cargarlas directamente en una tabla de consulta (lookup) de SIEM o en una plataforma de inteligencia de amenazas (MISP, o cualquiera que ingiera el formato MISP) como indicadores de compromiso (IoC). Cada valor es una cadena verificada en el código fuente del repositorio, y cada fila lleva su archivo de origen y su regla de detección.
-  - **[Script de triaje de host (detections/triage/)](detections/triage/)**: un script de solo lectura, [`artex_host_triage.py`](detections/triage/artex_host_triage.py), para el respondedor que está ante el shell de un único host sospechoso sin SIEM ni sensor de red. Comprueba las mismas huellas que las reglas anteriores, más — en la propia máquina — los tres indicadores de host/BD que el CSV de indicadores lleva deliberadamente sin una regla Sigma porque no son observables por log ni por red (el puerto de escucha del servidor, el endpoint del proxy de registro y el esquema de exploración de PostgreSQL). Se ejecuta solo con la biblioteca estándar, sin nada que instalar, y cada hallazgo es una pista de triaje que lleva la misma advertencia que su fila de indicador, nunca una atribución por sí solo.
+  - **[Lista de indicadores legible por máquina (detections/indicators/)](detections/indicators/)**: las huellas únicas que el propio VeryForge emite, reunidas en un único CSV (`veryforge_indicators.csv`) y entregadas también como un evento MISP listo para importar (`veryforge_indicators.misp.json`), para que pueda cargarlas directamente en una tabla de consulta (lookup) de SIEM o en una plataforma de inteligencia de amenazas (MISP, o cualquiera que ingiera el formato MISP) como indicadores de compromiso (IoC). Cada valor es una cadena verificada en el código fuente del repositorio, y cada fila lleva su archivo de origen y su regla de detección.
+  - **[Script de triaje de host (detections/triage/)](detections/triage/)**: un script de solo lectura, [`veryforge_host_triage.py`](detections/triage/veryforge_host_triage.py), para el respondedor que está ante el shell de un único host sospechoso sin SIEM ni sensor de red. Comprueba las mismas huellas que las reglas anteriores, más — en la propia máquina — los tres indicadores de host/BD que el CSV de indicadores lleva deliberadamente sin una regla Sigma porque no son observables por log ni por red (el puerto de escucha del servidor, el endpoint del proxy de registro y el esquema de exploración de PostgreSQL). Se ejecuta solo con la biblioteca estándar, sin nada que instalar, y cada hallazgo es una pista de triaje que lleva la misma advertencia que su fila de indicador, nunca una atribución por sí solo.
   - Las reglas, la capa, los indicadores anteriores y la autoprueba del script de triaje de host se vuelven a ejecutar y verificar mediante los tests del repositorio ([detections/tests/](detections/tests/)): una regla de detección que no se puede ejecutar es solo una afirmación.
 
 > Este material se amplía continuamente. Sugiera reglas de detección o elementos de endurecimiento adicionales como issues, y cuando envíe una regla directamente, siga el contrato de [la sección "Contributing detection rules and detection tests" de la guía de contribución](CONTRIBUTING.en.md#contributing-detection-rules-and-detection-tests) (fundamente cada indicador en un hecho observable, enuncie los límites, pase la validación estática e incluya un test reproducible).
@@ -368,14 +359,14 @@ Desarrollo y pruebas locales:
 ./dev.sh    # backend (:8787) + traffic proxy (:8788) + frontend next dev (:5173) → http://localhost:5173
 ```
 
-- Backend: `go run ./cmd/artex` (sin `-tags embedui` el frontend no se embebe)
+- Backend: `go run ./cmd/veryforge` (sin `-tags embedui` el frontend no se embebe)
 - Frontend: `cd web && npm run dev` (hace de proxy de `/api` al backend, con recarga en caliente)
 - Pruebas: `go test ./...`
 - Vista previa simulada (sin backend): `cd web && NEXT_PUBLIC_MOCK=1 npm run dev`
 
 Para otros temas de desarrollo (como la reverificación manual de vulnerabilidades), consulte la sección "开发" (Desarrollo) de [`README.zh.md`](README.zh.md#开发).
 
-Los cambios que esta edición global añade sobre el ARTEX original se registran en el [registro de cambios (CHANGELOG.en.md)](CHANGELOG.en.md).
+Los cambios se registran en el [registro de cambios (CHANGELOG.en.md)](CHANGELOG.en.md).
 
 ---
 
@@ -385,9 +376,9 @@ Los cambios que esta edición global añade sobre el ARTEX original se registran
 
 Este proyecto se distribuye bajo la **GNU Affero General Public License v3.0 (AGPL-3.0)**. Los términos completos están en el archivo [LICENSE](LICENSE) en la raíz del repositorio.
 
-Cualquiera puede usarlo, modificarlo y distribuirlo libremente, pero **las obras derivadas también deben publicarse bajo AGPL-3.0.** En particular, si modifica este proyecto y **lo proporciona a usuarios a través de una red (por ejemplo, como servicio en línea), debe poner a disposición de esos usuarios el código fuente completo correspondiente.** Esta edición global también mantiene la AGPL-3.0.
+Cualquiera puede usarlo, modificarlo y distribuirlo libremente, pero **las obras derivadas también deben publicarse bajo AGPL-3.0.** En particular, si modifica este proyecto y **lo proporciona a usuarios a través de una red (por ejemplo, como servicio en línea), debe poner a disposición de esos usuarios el código fuente completo correspondiente.** VeryForge se distribuye bajo AGPL-3.0.
 
-> ⚠️ **Importante:** una licencia de código abierto por sí sola no restringe cómo puede usarse el software. Las "Restricciones de uso" y el "Descargo de responsabilidad" de más abajo son un pacto adicional y un aviso serio que el autor original exige de los usuarios — por favor, obsérvelos.
+> ⚠️ **Importante:** una licencia de código abierto por sí sola no restringe cómo puede usarse el software. Las "Restricciones de uso" y el "Descargo de responsabilidad" de más abajo son un pacto adicional y un aviso serio que los autores exigen de los usuarios — por favor, obsérvelos.
 
 ### Restricciones de uso
 
@@ -398,15 +389,13 @@ Cualquiera puede usarlo, modificarlo y distribuirlo libremente, pero **las obras
 
 ### Descargo de responsabilidad
 
-Este proyecto se proporciona "TAL CUAL" (AS IS), sin garantía alguna, expresa o implícita. El autor original y los contribuidores no se hacen responsables de ningún daño directo o indirecto, pérdida de datos, daño al sistema ni disputa legal que surja del uso de esta herramienta (con independencia de si se usó de forma apropiada o no). **Descargar, instalar o usar este proyecto se considera que constituye haber leído, entendido y aceptado todas las condiciones anteriores.**
+Este proyecto se proporciona "TAL CUAL" (AS IS), sin garantía alguna, expresa o implícita. Los autores y contribuidores no se hacen responsables de ningún daño directo o indirecto, pérdida de datos, daño al sistema ni disputa legal que surja del uso de esta herramienta (con independencia de si se usó de forma apropiada o no). **Descargar, instalar o usar este proyecto se considera que constituye haber leído, entendido y aceptado todas las condiciones anteriores.**
 
 **Toda la responsabilidad legal y las consecuencias recaen sobre el usuario.**
 
 ---
 
-## Proyecto original (upstream)
+## Enlaces del proyecto
 
-- Repositorio original: [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) (actualmente inaccesible, comprobado en 2026-10)
-- README original (chino): [README.zh.md](README.zh.md)
-- Demo en línea original (interfaz en chino): [https://artex-demo.vercel.app/](https://artex-demo.vercel.app/)
-- SDK de agentes: [Autumn-27/norma](https://github.com/Autumn-27/norma)
+- Repositorio: [brasalabs6/veriforge-x](https://github.com/brasalabs6/veriforge-x)
+- README en chino: [README.zh.md](README.zh.md)

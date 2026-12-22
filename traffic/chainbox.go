@@ -17,7 +17,7 @@ import (
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 
-// Chainbox integration (docs/ARTEX_INTEGRATION.md of the chainbox repo): the
+// Chainbox integration (docs/VERYFORGE_INTEGRATION.md of the chainbox repo): the
 // recording MITM is the only component that sees responses inside the tunnels,
 // so it is the one that reports blocks (CB-INT-001) and records which egress
 // route served each tunnel (CB-INT-002). The per-task session key rides the
@@ -64,8 +64,8 @@ const blockDetailPrefix = "observed by recording proxy"
 // integration. The token alias exists because the chainbox deployment docs
 // already hand out CB_INTEGRATION_TOKEN.
 const (
-	chainboxEnvURL   = "ARTEX_CHAINBOX_URL"
-	chainboxEnvToken = "ARTEX_CHAINBOX_TOKEN"
+	chainboxEnvURL   = "VERYFORGE_CHAINBOX_URL"
+	chainboxEnvToken = "VERYFORGE_CHAINBOX_TOKEN"
 	chainboxEnvAlias = "CB_INTEGRATION_TOKEN"
 )
 
@@ -99,7 +99,7 @@ const (
 // uses the default.
 var signalWindow = 60 * time.Second
 
-// setupChainbox wires the fork's upstream hooks. It runs on every Open: the
+// setupChainbox wires the proxy's upstream hooks. It runs on every Open: the
 // hooks are cheap no-ops unless an upstream proxy is configured, and the
 // session key only exists when the client sent proxy credentials.
 func (t *Traffic) setupChainbox() {
@@ -129,7 +129,7 @@ type chainboxConfig struct {
 }
 
 // loadChainboxConfig reads the integration env vars. A missing URL or token
-// disables the integration entirely (nil) — silently, so an ARTEX without the
+// disables the integration entirely (nil) - silently, so a VeryForge without the
 // chainbox logs nothing new.
 func loadChainboxConfig() *chainboxConfig {
 	base := strings.TrimSpace(getenv(chainboxEnvURL))

@@ -1,4 +1,4 @@
-// Command artex runs the ARTEX backend: the dual SQLite graph stores,
+// Command veryforge runs the VeryForge backend: the dual SQLite graph stores,
 // the event-driven exploration engine, and the JSON HTTP API consumed by the
 // shadcn/ui frontend.
 package main
@@ -16,10 +16,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/config"
-	"github.com/Autumn-27/artex/selfupdate"
-	"github.com/Autumn-27/artex/server"
+	"github.com/brasalabs6/veriforge-x/agent"
+	"github.com/brasalabs6/veriforge-x/config"
+	"github.com/brasalabs6/veriforge-x/selfupdate"
+	"github.com/brasalabs6/veriforge-x/server"
 )
 
 // version is the build version, injected at release time via
@@ -27,11 +27,12 @@ import (
 var version = "dev"
 
 const banner = `
-    _    ____ _____ _______  __
-   / \  |  _ \_   _| ____\ \/ /
-  / _ \ | |_) || | |  _|  \  /
- / ___ \|  _ < | | | |___ /  \
-/_/   \_\_| \_\|_| |_____/_/\_\
+ __     __              ______
+ \ \   / /__ _ __ _   _|  ___|__  _ __ __ _  ___
+  \ \ / / _ \ '__| | | | |_ / _ \| '__/ _' |/ _ \
+   \ V /  __/ |  | |_| |  _| (_) | | | (_| |  __/
+    \_/ \___|_|   \__, |_|  \___/|_|  \__, |\___|
+                  |___/               |___/
 `
 
 // printBanner writes the startup banner + version/runtime info to stdout.
@@ -87,7 +88,7 @@ func run() int {
 	if _, e := os.Stat(cfgPath); e == nil {
 		log.Printf("[config] config file: %s", cfgPath)
 	} else {
-		log.Printf("[config] config file: %s (not found - using only environment variable ARTEX_PG_DSN)", cfgPath)
+		log.Printf("[config] config file: %s (not found - using only environment variable VERYFORGE_PG_DSN)", cfgPath)
 	}
 
 	sigCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -121,7 +122,7 @@ func run() int {
 	}
 
 	go func() {
-		log.Printf("ARTEX %s backend listening on %s (data=%s, workers=%d)", version, *addr, *dataDir, mgr.Workers())
+		log.Printf("VeryForge %s backend listening on %s (data=%s, workers=%d)", version, *addr, *dataDir, mgr.Workers())
 		if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("serve: %v", err)
 		}

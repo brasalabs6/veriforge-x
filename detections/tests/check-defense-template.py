@@ -10,12 +10,12 @@
 # detections/sigma/ are re-run by every CI push, the pre-commit hook, and
 # run-all.sh. The behaviour-based base template in the defense guide (section 4.2,
 # "same-source multi-stage web attack") is NOT in that tree on purpose: it carries
-# no ARTEX fingerprint, so it would violate the tree's "ship only what is grounded
-# in ARTEX source, not guessed" rule. It lives as a fenced ```yaml block inside the
+# no VeryForge fingerprint, so it would violate the tree's "ship only what is grounded
+# in VeryForge source, not guessed" rule. It lives as a fenced ```yaml block inside the
 # prose instead. The guide then states measured facts about it in the present
 # tense — "sigma check passes with 0 errors", "converts on splunk/eql/loki",
 # "lucene and kusto reject the correlation with 'Backend does not support
-# correlation rules'". Nothing re-ran those facts, so an upstream sigma-cli or
+# correlation rules'". Nothing re-ran those facts, so an sigma-cli or
 # backend change could make the prose silently false with no red CI. This gate
 # turns each of those prose claims into a reproducible assertion. Like
 # check-harness-sync.sh and triage-selftest.sh it is a gate, not a suite: it is not
@@ -47,9 +47,9 @@
 #
 # Usage. check-defense-template.sh runs this inside Docker with the docs mounted at
 # /docs. To run it directly on a host that already has the pinned sigma-cli and the
-# four backends, point ARTEX_DOCS_DIR at the docs directory:
+# four backends, point VERYFORGE_DOCS_DIR at the docs directory:
 #
-#     ARTEX_DOCS_DIR="$(git rev-parse --show-toplevel)/docs" \
+#     VERYFORGE_DOCS_DIR="$(git rev-parse --show-toplevel)/docs" \
 #         python3 detections/tests/check-defense-template.py
 
 import os
@@ -57,7 +57,7 @@ import subprocess
 import sys
 import tempfile
 
-DOCS = os.environ.get("ARTEX_DOCS_DIR", "/docs")
+DOCS = os.environ.get("VERYFORGE_DOCS_DIR", "/docs")
 KO = os.path.join(DOCS, "defense-ko.md")
 EN = os.path.join(DOCS, "defense-en.md")
 

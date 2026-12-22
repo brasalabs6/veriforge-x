@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/permission"
-	"github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/llm"
+	"github.com/brasalabs6/norma/permission"
+	"github.com/brasalabs6/norma/tool"
 )
 
 // recordingCompactor captures the lastInputTokens the loop passes to each Pre.

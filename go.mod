@@ -1,9 +1,9 @@
-module github.com/Autumn-27/artex
+module github.com/brasalabs6/veriforge-x
 
 go 1.26.3
 
 require (
-	github.com/Autumn-27/norma v0.4.4
+	github.com/brasalabs6/norma v0.4.4
 	github.com/golang-jwt/jwt/v5 v5.3.1
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.10.0
@@ -63,7 +63,7 @@ require (
 
 replace github.com/lqqyt2423/go-mitmproxy => ./third_party/go-mitmproxy
 
-// Vendored fork: the upstream WebFetch retries a failed proxied fetch DIRECTLY
+// Vendored copy: the WebFetch tool retries a failed proxied fetch DIRECTLY
 // (no proxy, no recording), which a hostile target can induce with a mid-stream
 // RST to expose the client's real IP. The fork makes a proxied failure final.
-replace github.com/Autumn-27/norma => ./third_party/norma
+replace github.com/brasalabs6/norma => ./third_party/norma

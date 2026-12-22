@@ -113,8 +113,8 @@ func TestProxyEnvTaskZeroKeepsURLUnchanged(t *testing.T) {
 // not layered on top (the SOCKS5 username IS the chainbox identity there). The
 // scheme is upgraded to socks5h so DNS resolves at the exit (F9).
 func TestProxyEnvTaskPreservesSocks5(t *testing.T) {
-	const addr = "socks5://artex:secret@10.0.0.1:1080"
-	const want = "socks5h://artex:secret@10.0.0.1:1080"
+	const addr = "socks5://veryforge:secret@10.0.0.1:1080"
+	const want = "socks5h://veryforge:secret@10.0.0.1:1080"
 	for _, e := range proxyEnv(addr, "", 99) {
 		if strings.HasPrefix(e, "ALL_PROXY=") {
 			if e != "ALL_PROXY="+want {
@@ -140,7 +140,7 @@ func TestProxyEnvTaskSkippedWithoutCA(t *testing.T) {
 // TestProxyEnvSocks5BecomesSocks5h — F9: on the capture-off path a socks5
 // global proxy goes straight into the agent's bash env. curl resolves the
 // target DNS LOCALLY for socks5:// and only resolves remotely for socks5h://,
-// so emitting socks5 leaks the target name from the ARTEX host's resolver.
+// so emitting socks5 leaks the target name from the VeryForge host's resolver.
 // proxyEnv must rewrite socks5:// → socks5h:// (credentials preserved); an
 // explicit socks5h is kept as-is; http/https are untouched.
 func TestProxyEnvSocks5BecomesSocks5h(t *testing.T) {
@@ -183,8 +183,8 @@ func TestProxyEnvHTTPProxyUntouched(t *testing.T) {
 // TestProxyEnvSocks5RewriteKeepsCredentials pins the rewrite on the path where
 // a task id is present but no CA (capture off): credentials ride along.
 func TestProxyEnvSocks5RewriteKeepsCredentials(t *testing.T) {
-	const addr = "socks5://artex:secret@10.0.0.1:1080"
-	const want = "ALL_PROXY=socks5h://artex:secret@10.0.0.1:1080"
+	const addr = "socks5://veryforge:secret@10.0.0.1:1080"
+	const want = "ALL_PROXY=socks5h://veryforge:secret@10.0.0.1:1080"
 	for _, e := range proxyEnv(addr, "", 99) {
 		if strings.HasPrefix(e, "ALL_PROXY=") {
 			if e != want {

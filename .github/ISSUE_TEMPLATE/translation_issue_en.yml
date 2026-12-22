@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping improve the translation quality of the global edition.
+        Thank you for helping improve the translation quality of VeryForge.
         This repository's localization policy: **translate only user-facing output into the selected language, and leave the agent's internal reasoning prompts and the original commands, payloads, code, and logs unchanged.**
-        The full principles are in [CONTRIBUTING.en.md](https://github.com/jiwoochris/artex-global/blob/main/CONTRIBUTING.en.md#localization-policy).
+        The full principles are in [CONTRIBUTING.en.md](https://github.com/brasalabs6/veriforge-x/blob/main/CONTRIBUTING.en.md#localization-policy).
   - type: dropdown
     id: kind
     attributes:

@@ -14,7 +14,7 @@
 //
 // Run with: go test -tags integration ./agent/ -run TestIntegrationSandbox
 // Needs: a reachable docker socket and any image with bash (default
-// debian:bookworm-slim; override with ARTEX_IT_IMAGE).
+// debian:bookworm-slim; override with VERYFORGE_IT_IMAGE).
 package agent
 
 import (
@@ -29,7 +29,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/brasalabs6/veriforge-x/db"
 )
 
 // dockerOrchestrator implements the kali-mcp sandbox REST contract on top of
@@ -53,7 +53,7 @@ func dockerAvailable(t *testing.T) {
 }
 
 func itImage() string {
-	if v := os.Getenv("ARTEX_IT_IMAGE"); v != "" {
+	if v := os.Getenv("VERYFORGE_IT_IMAGE"); v != "" {
 		return v
 	}
 	return "kali-sandbox:0.1.0"
@@ -145,7 +145,7 @@ func TestIntegrationSandboxBashRunsInsideContainer(t *testing.T) {
 	image := itImage()
 	// Pull quietly if missing (best effort; skip on failure).
 	if err := exec.Command("docker", "image", "inspect", image).Run(); err != nil {
-		t.Skipf("image %s not present locally (docker pull it or set ARTEX_IT_IMAGE): %v", image, err)
+		t.Skipf("image %s not present locally (docker pull it or set VERYFORGE_IT_IMAGE): %v", image, err)
 	}
 
 	orch := &dockerOrchestrator{image: image, networks: map[string]bool{}}

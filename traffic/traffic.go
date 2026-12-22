@@ -30,9 +30,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/permission"
+	actool "github.com/brasalabs6/norma/tool"
+	"github.com/brasalabs6/veriforge-x/db"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 	_ "modernc.org/sqlite"
 )
@@ -250,7 +250,7 @@ func open(dir, addr string, notifierOverride func(*chainboxConfig) *notifier) (*
 	t.setupChainbox()
 	// Block-signal reporting (CB-INT-001): armed only when the chainbox URL and
 	// token are configured. Without them the notifier is nil and every call on it
-	// is a no-op, so an ARTEX with no chainbox behaves exactly as before.
+	// is a no-op, so a VeryForge with no chainbox behaves exactly as before.
 	cfg := loadChainboxConfig()
 	if notifierOverride != nil {
 		t.notify = notifierOverride(cfg)

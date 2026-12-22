@@ -1,7 +1,7 @@
 name: web
 # 한국어 UI(web/)의 정적 내보내기 빌드를 푸시·PR 마다 돌려, 프런트엔드 회귀를
 # 머지 전에 잡는다. 릴리스 워크플로(release.yml)는 태그(v*)에서만 web 을 빌드하는데
-# 이 포크에는 태그 푸시 이력이 없어 한 번도 실행된 적이 없다 — 그래서 일상적인 web
+# 일상적인 web
 # 변경(TypeScript·React·i18n·next-intl)을 검증하는 역할은 이 워크플로가 맡는다. Go
 # 쪽 빌드·테스트는 ci.yml 이 맡으므로, 여기서는 web/ 가 바뀔 때만 돈다(paths 필터).
 on:
@@ -51,7 +51,7 @@ jobs:
       - name: build:static (머지 게이트 · 타입 검사 포함)
         run: npm run build:static
       - name: UI 한자 누출 가드 (머지 게이트 · out HTML 에 중국어 0)
-        # 이 포크의 핵심 성과는 "사용자에게 보이는 화면에 중국어가 없다"는 것이다.
+        # VeryForge 의 핵심 성과는 "사용자에게 보이는 화면에 중국어가 없다"는 것이다.
         # 기여자가 중국어를 하드코딩하거나 번역이 누락되는 회귀를 머지 전에 막는다.
         # 스크립트는 git 루트의 web/out 를 스스로 찾으므로 작업 디렉터리와 무관하다.
         run: python3 -I ../scripts/check-web-cjk.py

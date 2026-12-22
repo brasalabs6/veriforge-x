@@ -2,7 +2,7 @@
 // (kali-integration K2): same tool name, schema and prompt as norma's Bash,
 // but the command executes inside the task's dedicated Kali sandbox via the
 // kali-mcp sandbox orchestrator REST API, and the tool result carries the
-// sandbox job's combined output. The ARTEX filesystem stays invisible to the
+// sandbox job's combined output. The VeryForge filesystem stays invisible to the
 // command — file work goes through the host-side Read/Write/Edit tools.
 //
 // Lifecycle (Ensure/Release) lives on Client so the worker can bracket a whole
@@ -23,12 +23,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/brasalabs6/norma/permission"
+	actool "github.com/brasalabs6/norma/tool"
 )
 
 // Config is the orchestrator connection, resolved once at server boot from
-// ARTEX_KALI_MCP_URL / ARTEX_KALI_MCP_KEY and threaded into the worker.
+// VERYFORGE_KALI_MCP_URL / VERYFORGE_KALI_MCP_KEY and threaded into the worker.
 type Config struct {
 	BaseURL string        // kali-mcp base URL, e.g. http://kali-mcp:8789
 	APIKey  string        // X-API-Key value
@@ -204,7 +204,7 @@ func New(cfg Config, taskID int64) actool.CoreTool {
 		"command":    map[string]any{"type": "string", "description": "The shell command to execute."},
 		"timeout_ms": map[string]any{"type": "integer", "description": "Timeout in ms (default 120000, max 600000)."},
 	}
-	desc := "Executes a shell command inside this task's isolated Kali sandbox and returns combined stdout and stderr. The sandbox has the full Kali toolset; its egress is routed through the chainbox. The ARTEX filesystem is NOT visible from the sandbox — use the file tools (Read/Write/Edit) for file work, and Bash only to run commands."
+	desc := "Executes a shell command inside this task's isolated Kali sandbox and returns combined stdout and stderr. The sandbox has the full Kali toolset; its egress is routed through the chainbox. The VeryForge filesystem is NOT visible from the sandbox — use the file tools (Read/Write/Edit) for file work, and Bash only to run commands."
 	prompt := "The command runs through the sandbox's shell, so you are not limited to one command: chain steps with && or ;, use pipes, and pass multi-line scripts or heredocs. For anything beyond a simple one-liner — loops, parsing, string/JSON handling, HTTP logic, computation — prefer writing a short script (Python, shell, etc.) and executing it (e.g. via a heredoc) rather than forcing everything into a single command. A timeout (default 120s, max 600s) applies. Avoid commands needing interactive input."
 	return actool.Build(actool.Spec{
 		Name:        "Bash",

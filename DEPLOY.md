@@ -1,4 +1,4 @@
-# Deploy e release — artex-global
+# Deploy e release — veriforge-x
 
 **Perfil:** Serviço de análise defensiva e CLI. **Próxima promoção: pendente.** Este documento é o ponto de entrada para execução: se já houver runbook abaixo, use a revisão correspondente ao candidato. Não copie configs de produção, não inclua valores de segredos e não trate este checklist como autorização para publicar.
 

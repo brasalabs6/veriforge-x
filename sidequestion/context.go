@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/norma/llm"
+	"github.com/brasalabs6/norma/llm"
 )
 
 // User-facing side-question context errors are Korean (BRIEF 현지화 방침). The

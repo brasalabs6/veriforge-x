@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	pgdb "github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/brasalabs6/veriforge-x/agent"
+	pgdb "github.com/brasalabs6/veriforge-x/db"
+	"github.com/brasalabs6/veriforge-x/traffic"
 )
 
 const taskArchivePollInterval = 2 * time.Second

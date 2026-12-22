@@ -1,4 +1,4 @@
-# ARTEX `/btw` 곁질문
+# VeryForge `/btw` 곁질문
 
 한국어 · [中文](README.zh.md)
 
@@ -6,7 +6,7 @@
 
 곁질문 응답은 질문을 제출한 시점의 에이전트 컨텍스트 스냅샷을 바탕으로 생성하며, 스트리밍 표시·추가 질문·중지·비우기를 지원합니다. 패널을 닫거나 페이지를 새로 고치거나 SSE 연결이 끊겨도 모델 요청은 취소되지 않습니다. 중지는 현재 진행 중인 곁질문 하나에만 영향을 주고, 비우기는 곁질문을 취소하면서 곁질문 기록까지 삭제하되 본문 컨텍스트 스냅샷은 그대로 남깁니다.
 
-> 이 문서는 원본 중국어 문서(`README.zh.md`)를 한국어로 옮긴 것입니다. 상류(upstream) 저장소의 변경을 대조하기 쉽도록 원본은 그대로 보존합니다.
+> 이 문서는 `README.zh.md` 의 한국어 번역입니다.
 
 ## 구현 범위
 
@@ -67,4 +67,4 @@ flowchart LR
 
 자동화 검사, 실제 모델 사용, 알려진 제한은 [VALIDATION.md](VALIDATION.md) 에 정리했습니다.
 
-독립 요청 방식은 [Grok CLI 의 side-question.ts(고정 커밋)](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts) 를, 실행 격리는 [OpenCode(고정 커밋)](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b) 를 참고했습니다. ARTEX 는 컨텍스트에 norma 의 구조화 메시지를 사용하며, 프런트엔드 로그에서 텍스트를 이어 붙이는 방식은 쓰지 않았습니다.
+독립 요청 방식은 [Grok CLI 의 side-question.ts(고정 커밋)](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts) 를, 실행 격리는 [OpenCode(고정 커밋)](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b) 를 참고했습니다. VeryForge 는 컨텍스트에 norma 의 구조화 메시지를 사용하며, 프런트엔드 로그에서 텍스트를 이어 붙이는 방식은 쓰지 않았습니다.

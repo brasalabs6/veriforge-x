@@ -4,24 +4,24 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
+	"github.com/brasalabs6/veriforge-x/agent"
 )
 
 // TestSandboxConfigFromEnv pins the env → SandboxConfig resolution the manager
 // performs at boot: mode off by default, kali mode requiring the URL, fallback
 // defaulting to on, and "0" disabling it.
 func TestSandboxConfigFromEnv(t *testing.T) {
-	t.Setenv("ARTEX_SANDBOX_MODE", "")
-	t.Setenv("ARTEX_KALI_MCP_URL", "")
-	t.Setenv("ARTEX_KALI_MCP_KEY", "")
-	t.Setenv("ARTEX_SANDBOX_FALLBACK", "")
+	t.Setenv("VERYFORGE_SANDBOX_MODE", "")
+	t.Setenv("VERYFORGE_KALI_MCP_URL", "")
+	t.Setenv("VERYFORGE_KALI_MCP_KEY", "")
+	t.Setenv("VERYFORGE_SANDBOX_FALLBACK", "")
 	if cfg := sandboxConfigFromEnv(); cfg.Enabled() {
 		t.Fatalf("default must be off, got %+v", cfg)
 	}
 
-	t.Setenv("ARTEX_SANDBOX_MODE", "kali")
-	t.Setenv("ARTEX_KALI_MCP_URL", "http://kali-mcp:8789")
-	t.Setenv("ARTEX_KALI_MCP_KEY", "secret")
+	t.Setenv("VERYFORGE_SANDBOX_MODE", "kali")
+	t.Setenv("VERYFORGE_KALI_MCP_URL", "http://kali-mcp:8789")
+	t.Setenv("VERYFORGE_KALI_MCP_KEY", "secret")
 	cfg := sandboxConfigFromEnv()
 	if !cfg.Enabled() {
 		t.Fatalf("kali mode with URL must be enabled, got %+v", cfg)
@@ -30,42 +30,42 @@ func TestSandboxConfigFromEnv(t *testing.T) {
 		t.Fatalf("url/key not carried: %+v", cfg)
 	}
 	if cfg.Fallback {
-		t.Fatal("fallback must default to OFF: the artex container has direct internet egress, so the fallback silently removes every anonymity guarantee")
+		t.Fatal("fallback must default to OFF: the veryforge container has direct internet egress, so the fallback silently removes every anonymity guarantee")
 	}
 
-	t.Setenv("ARTEX_SANDBOX_FALLBACK", "1")
+	t.Setenv("VERYFORGE_SANDBOX_FALLBACK", "1")
 	if cfg := sandboxConfigFromEnv(); !cfg.Fallback {
-		t.Fatal("ARTEX_SANDBOX_FALLBACK=1 must opt into fallback")
+		t.Fatal("VERYFORGE_SANDBOX_FALLBACK=1 must opt into fallback")
 	}
 
 	// kali mode without a URL cannot work: it must resolve to off rather than
 	// half-armed (the worker would have nowhere to send commands).
-	t.Setenv("ARTEX_KALI_MCP_URL", "")
+	t.Setenv("VERYFORGE_KALI_MCP_URL", "")
 	if cfg := sandboxConfigFromEnv(); cfg.Enabled() {
 		t.Fatalf("kali mode without URL must stay off, got %+v", cfg)
 	}
 }
 
-// TestSandboxCreateTimeoutFromEnv pins ARTEX_SANDBOX_CREATE_TIMEOUT parsing:
+// TestSandboxCreateTimeoutFromEnv pins VERYFORGE_SANDBOX_CREATE_TIMEOUT parsing:
 // Go duration, default 120s for Cloudflare cold starts, invalid or non-positive
 // values fall back to the default instead of disabling the timeout.
 func TestSandboxCreateTimeoutFromEnv(t *testing.T) {
-	t.Setenv("ARTEX_SANDBOX_MODE", "kali")
-	t.Setenv("ARTEX_KALI_MCP_URL", "http://kali-mcp:8789")
-	t.Setenv("ARTEX_KALI_MCP_KEY", "secret")
+	t.Setenv("VERYFORGE_SANDBOX_MODE", "kali")
+	t.Setenv("VERYFORGE_KALI_MCP_URL", "http://kali-mcp:8789")
+	t.Setenv("VERYFORGE_KALI_MCP_KEY", "secret")
 
-	t.Setenv("ARTEX_SANDBOX_CREATE_TIMEOUT", "")
+	t.Setenv("VERYFORGE_SANDBOX_CREATE_TIMEOUT", "")
 	if got := sandboxConfigFromEnv().CreateTimeout; got != 120*time.Second {
 		t.Fatalf("default CreateTimeout = %s, want 120s", got)
 	}
 
-	t.Setenv("ARTEX_SANDBOX_CREATE_TIMEOUT", "90s")
+	t.Setenv("VERYFORGE_SANDBOX_CREATE_TIMEOUT", "90s")
 	if got := sandboxConfigFromEnv().CreateTimeout; got != 90*time.Second {
 		t.Fatalf("explicit CreateTimeout = %s, want 90s", got)
 	}
 
 	for _, raw := range []string{"banana", "0s", "-5s", "120"} {
-		t.Setenv("ARTEX_SANDBOX_CREATE_TIMEOUT", raw)
+		t.Setenv("VERYFORGE_SANDBOX_CREATE_TIMEOUT", raw)
 		if got := sandboxConfigFromEnv().CreateTimeout; got != 120*time.Second {
 			t.Fatalf("invalid CreateTimeout %q = %s, want 120s", raw, got)
 		}

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unicode"
 
-	"github.com/Autumn-27/norma/llm"
+	"github.com/brasalabs6/norma/llm"
 )
 
 // hasHangul reports whether s contains any Hangul character.
