@@ -127,13 +127,13 @@ mitmproxy CA 신뢰 변수를 함께 지니는지(`agent/worker.go`)를 `/proc` 
   태그여야 하고, 각 기법은 실재하는 규칙 파일을 지목해야 합니다. 레이어를 갱신하지 않고 규칙을
   추가하면(또는 그 반대면) 테스트가 실패합니다.
 - **지표 근거(source-of-truth)** ([`tests/indicators/run.sh`](tests/indicators/run.sh)): 각 규칙이
-  고정한 지표가 여전히 상류 소스가 내보내는 바로 그 문자열인지 확인합니다. `enrich/enrich.go` 의
+  고정한 지표가 여전히 소스 트리가 내보내는 바로 그 문자열인지 확인합니다. `enrich/enrich.go` 의
   `veryforge-enrich/1.0`, `selfupdate/` 의 `veryforge-selfupdate`, `guard/guard.go` 의 가드 마커, `db/db.go`
   의 파괴 토큰이 규칙에도 여전히 고정돼 있는지 봅니다. 다른 세 테스트가 놓치는 드리프트, 즉 모든
-  규칙이 컴파일되고 발화하는 와중에 상류 재동기화가 User-Agent 나 마커를 바꿔 버리는 경우를
+  규칙이 컴파일되고 발화하는 와중에 소스 변경가 User-Agent 나 마커를 바꿔 버리는 경우를
   잡습니다. 같은 테스트가 기계가 읽는 [`indicators/veryforge_indicators.csv`](indicators/veryforge_indicators.csv)
   를 다시 읽어, 발행된 모든 행이 여전히 소스와 규칙에 근거함을 단언하므로 방어자가 가져오는 산출물도
-  낡지 않습니다. 끝으로, 읽는 모든 상류 소스가 CI 워크플로의 `push`·`pull_request` 경로 필터에
+  낡지 않습니다. 끝으로, 읽는 모든 소스 트리가 CI 워크플로의 `push`·`pull_request` 경로 필터에
   들어 있음을 단언해, 새로 고정한 소스 하나만 건드린 PR 이 테스트를 건너뛰어 그 드리프트가 머지
   게이트를 통과하지 못하게 합니다. 이로써 "추정이 아니라 이 저장소 소스에서 확인한 문자열에
   근거한다"(위)는 약속이 말이 아니라 가드가 됩니다.
@@ -166,7 +166,7 @@ mitmproxy CA 신뢰 변수를 함께 지니는지(`agent/worker.go`)를 `/proc` 
 방어 가이드의 인라인 Sigma 상관 템플릿 정합 검사([`tests/check-defense-template.sh`](tests/check-defense-template.sh))
 로, 방어 가이드가 그 템플릿에 대해 단언한 사실을 재현합니다. `sigma check` 가 통과하고, splunk·eql·loki 로
 변환되며, lucene·kusto 는 상관 규칙을 거부하고, 한국어판과 영어판의 규칙 본문이 바이트 단위로 같은지
-확인합니다. 이 템플릿은 규칙 트리 밖 산문으로 들어 있어, 상류 `sigma-cli` 가 올라가 그 주장이 낡아도 다른
+확인합니다. 이 템플릿은 규칙 트리 밖 산문으로 들어 있어, `sigma-cli` 가 올라가 그 주장이 낡아도 다른
 어떤 스위트도 잡지 못하기 때문입니다.
 
 각 스크립트는 단언이 하나라도 실패하면 0 이 아닌 코드로 종료합니다. [`tests/README.ko.md`](tests/README.ko.md)

@@ -16,7 +16,7 @@
 #   ./reset-password.sh                          # 로컬, config.json/환경을 자동으로 읽고 새 비밀번호를 대화형으로 입력
 #   ./reset-password.sh -p 'NewPass!'            # 로컬, 새 비밀번호를 직접 지정
 #   ./reset-password.sh --dsn postgres://u:p@h:5432/veryforge
-#   ./reset-password.sh -H 127.0.0.1 -P 5433 -U autopentest -W pass -d veryforge
+#   ./reset-password.sh -H 127.0.0.1 -P 5433 -U veryforge -W pass -d veryforge
 #   ./reset-password.sh -m docker                # docker 배포(.env 의 POSTGRES_* 를 읽음)
 #   ./reset-password.sh -m docker -c pg컨테이너명 --exec docker
 #

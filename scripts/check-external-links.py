@@ -36,8 +36,7 @@ GET 을 보내 생존을 확인할 뿐, 어떤 대상도 스캔·탐침하지 �
 
 알려진 예외(allowlist)
 `scripts/external-links-allowlist.txt` 에 적힌 URL 이 DOWN 으로 나오면 "ALLOWED" 로 따로
-분류하고 strict 종료 코드에 넣지 않는다. 우리가 소유하지 않아 고칠 수 없는, 상류 원문 보존
-파일(예: 상류 CHANGELOG.zh.md)이 물려받은 죽은 링크를 투명하게 기록해, 주기 strict 점검이
+분류하고 strict 종료 코드에 넣지 않는다. 우리가 소유하지 않아 고칠 수 없는 죽은 링크를 투명하게 기록해, 주기 strict 점검이
 그 하나 때문에 영구히 빨갛게 되지 않고 **새로 깨진 링크가 생길 때만** 빨갛게 되도록 한다.
 
 실행
@@ -245,7 +244,7 @@ def main() -> int:
             time.sleep(args.delay)  # 호출 간 소폭 지연(샌드박스 조절 회피)
         verdict, detail = probe(url, args.timeout, args.retries, args.delay)
         if verdict == "DOWN" and url in allow:
-            verdict = "ALLOWED"  # 고칠 수 없는 알려진 상류 상속 DOWN
+            verdict = "ALLOWED"  # 고칠 수 없는 알려진 DOWN
         results[verdict].append((url, detail))
         print(f"  [{verdict:10}] {url} — {detail}")
 

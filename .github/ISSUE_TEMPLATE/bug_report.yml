@@ -63,7 +63,7 @@ body:
     attributes:
       label: 버전
       description: 릴리스 태그 또는 커밋 해시를 적어 주십시오.
-      placeholder: "예: v2.2.0 또는 b45ba04"
+      placeholder: "예: v0.1.0 또는 b45ba04"
     validations:
       required: true
   - type: input

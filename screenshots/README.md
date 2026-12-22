@@ -13,5 +13,5 @@
 
 - **`en/` — real UI of VeryForge in the default English display language.** The main docs
   [`../README.md`](../README.md) and [`../README.ko.md`](../README.ko.md) use these images.
-- **The `*.png` files in the root — Chinese-edition UI captures.** The Chinese README
+- **The `*.png` files in the root — Chinese UI captures.** The Chinese README
   [`../README.zh.md`](../README.zh.md) references them.

@@ -31,7 +31,7 @@
 다른 하나는 방어 템플릿 정합 검사([`check-defense-template.sh`](check-defense-template.sh))입니다. 뒤의 것은
 방어 가이드가 인라인 Sigma 상관 템플릿에 대해 단언한 사실(`sigma check` 통과, splunk·eql·loki 변환,
 lucene·kusto 의 상관 거부, 한국어판·영어판 규칙 본문의 바이트 단위 동일)을 다시 돌립니다. 그 템플릿은
-[`../sigma/`](../sigma/) 규칙 트리 밖 산문으로 들어 있어, 상류 `sigma-cli` 가 올라가 주장이 낡아도 다른
+[`../sigma/`](../sigma/) 규칙 트리 밖 산문으로 들어 있어, `sigma-cli` 가 올라가 주장이 낡아도 다른
 어떤 스위트도 잡지 못하기 때문입니다.
 
 ```sh
@@ -55,7 +55,7 @@ RESULT: PASS
 
 실패가 하나라도 있으면 0 이 아닌 코드로 종료하므로 pre-commit 훅에 그대로 넣을 수 있습니다. 바로 쓸
 수 있는 예시가 저장소 최상위 [`.pre-commit-config.yaml`](../../.pre-commit-config.yaml) 에 있습니다.
-`pip install pre-commit && pre-commit install` 로 설치하면, 탐지 규칙이나 그 규칙이 고정한 상류 소스
+`pip install pre-commit && pre-commit install` 로 설치하면, 탐지 규칙이나 그 규칙이 고정한 소스 트리
 파일을 건드리는 커밋에서 러너가 발화합니다. CI 와 같은 범위입니다. 개별 스위트가 인식하는 이미지·버전
 재정의(`PYTHON_IMAGE`, `SIGMA_CLI_VERSION`, `SIGMAHQ_VALIDATORS_VERSION`, `SURICATA_IMAGE`)는 러너가
 그대로 물려받으므로, 그중 어느 것을 export 해도 모든 스위트에 한꺼번에 적용됩니다.
@@ -263,7 +263,7 @@ RESULT: PASS
 
 단언이 하나라도 실패하면 스크립트가 0 이 아닌 코드로 종료합니다. sigma-cli 는 고정돼 있고(`3.1.0`,
 `SIGMA_CLI_VERSION` 으로 재정의), 백엔드 플러그인은 호환되는 최신 버전으로 설치됩니다. 그래서 이
-스위트는 상류 백엔드 릴리스에 가장 민감합니다. 지원을 떨어뜨린 플러그인은 빌드를 빨갛게 만들고, 이는
+스위트는 백엔드 릴리스에 가장 민감합니다. 지원을 떨어뜨린 플러그인은 빌드를 빨갛게 만들고, 이는
 고정 버전과 README 표를 함께 갱신하라는 신호입니다.
 
 ## SigmaHQ 관례 린트: [`sigma_lint/`](sigma_lint/)
@@ -352,13 +352,13 @@ RESULT: PASS
 규칙→질의 *컴파일*을 거쳐 살아남음을 증명하고, ATT&CK 테스트는 레이어가 규칙 태그와 일치함을
 증명하며, Suricata 테스트는 네트워크 규칙이 생성한 캡처에서 *발화*함을 증명합니다. 어느 것도 지표가
 유래했다고 주장하는 소스 파일을 되짚어 보지는 않습니다. 이들이 모두 놓치는 부패는, 프로버 User-Agent
-를 `veryforge-enrich/2.0` 으로 올리거나 가드 마커를 다시 쓰는 상류 재동기화입니다. 그래도 규칙은 모두
+를 `veryforge-enrich/2.0` 으로 올리거나 가드 마커를 다시 쓰는 소스 변경입니다. 그래도 규칙은 모두
 컴파일되고, 레이어는 여전히 일치하고, pcap 테스트도 여전히 발화합니다. 그런데 배포된 규칙은 실제
 VeryForge 트래픽에 조용히 매칭을 멈춥니다. 각 지표에 대해 양방향으로 단언합니다:
 
-- **소스가 여전히 내보냄**: 값이 그것을 만들어 내는 상류 소스 파일에 존재합니다(`enrich/enrich.go`
+- **소스가 여전히 내보냄**: 값이 그것을 만들어 내는 소스 트리 파일에 존재합니다(`enrich/enrich.go`
   의 `veryforge-enrich/1.0`, `selfupdate/` 의 `veryforge-selfupdate`, `guard/guard.go` 의 가드 마커). 값이
-  없다는 것은 규칙이 아직 따라잡지 못한 상류 변경을 뜻합니다.
+  없다는 것은 규칙이 아직 따라잡지 못한 소스 변경을 뜻합니다.
 - **규칙이 여전히 고정함**: 값이 그것을 기반으로 세운 규칙에 존재하므로, 규칙 편집이 지표를 소스에서
   조용히 떼어 놓을 수 없습니다. Suricata 규칙은 `startswith` 접두어로 확인하는데, 이는 그 규칙이
   실제로 와이어를 매칭하는 방식과 같습니다.
@@ -370,7 +370,7 @@ VeryForge 트래픽에 조용히 매칭을 멈춥니다. 각 지표에 대해 �
   읽습니다. 모든 값은 인용한 소스 파일에 여전히 존재하고 인용한 규칙에 고정돼 있어야 하며, 테스트가
   근거를 확인한 모든 지문은 이 목록에 나타나야 합니다. 그래서 공개된 CSV 는 자신이 유래했다고 주장하는
   소스에서 어느 방향으로도 조용히 어긋날 수 없습니다.
-- **두 관문이 고정된 각 소스에서 발화함**: 테스트가 읽는 모든 상류 소스는 그것을 돌리는 두 관문에
+- **두 관문이 고정된 각 소스에서 발화함**: 테스트가 읽는 모든 소스 트리는 그것을 돌리는 두 관문에
   포함됩니다. CI 워크플로의 `push`·`pull_request` paths 필터([`.github/workflows/detections.yml`](../../.github/workflows/detections.yml))와
   로컬 pre-commit 훅의 `files` 정규식([`.pre-commit-config.yaml`](../../.pre-commit-config.yaml))입니다.
   필요한 집합은 지표 자체에서 파생되므로, 새 소스를 고정하면서(예전의 `cmd/veryforge/main.go` 포트가
@@ -456,7 +456,7 @@ detections/tests/misp/run.sh
 
 여덟 스위트는 모두 `detections/` 를 건드리는 모든 push 나 pull request 에서 CI 로 돕니다
 ([`../../.github/workflows/detections.yml`](../../.github/workflows/detections.yml) 참조). 그리고 지표
-테스트는 그것이 고정한 상류 소스 파일(`enrich/`, `selfupdate/`, `guard/`, `db/`, `cmd/veryforge/main.go`)이
+테스트는 그것이 고정한 소스 트리 파일(`enrich/`, `selfupdate/`, `guard/`, `db/`, `cmd/veryforge/main.go`)이
 바뀔 때도 돕니다. 그래서 지표를 떨어뜨리거나, ATT&CK 레이어에서 어긋나거나, 문서화한 백엔드에서
 변환이 멈추거나, SigmaHQ 관례를 깨거나, 소스와 동기화가 어긋나거나, MISP 이벤트가 CSV 에서 어긋나게
 두거나, 워크플로가 아직 감시하지 않는 새 소스를 고정하는 규칙 변경은 머지되기 전에 빌드를 빨갛게

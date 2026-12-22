@@ -10,7 +10,7 @@ import (
 	"github.com/brasalabs6/veriforge-x/db"
 )
 
-// 이 테스트는 상류 VeryForge(0.3.15 계열)에 있던
+// 이 테스트는 VeryForge(0.3.15 계열)에 있던
 // GET /api/intercept/judge/usage 엔드포인트와 함께 추가한 것이다.
 // 폴백 판정(judge) 이 소비한 토큰 누계와 일자별 계열이 실제 DB 에서 정확히
 // 집계되는지, 그리고 DB 가 없을 때도 500 이 아니라 빈 계열로 응답하는지 본다.

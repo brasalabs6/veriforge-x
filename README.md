@@ -81,7 +81,7 @@ The three screens below show the default English UI (switchable to Korean, Chine
 
 > **Prerequisites:** Docker and Docker Compose. The database is **PostgreSQL**, brought up by compose. Exploration requires an **LLM** (`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`; can also be set in the UI).
 
-> **Image:** the `veryforge` service in `docker-compose.yml` pulls `ghcr.io/brasalabs6/veriforge-x`, the global-edition image this repository publishes to GitHub Container Registry on every release tag (`v*`). The default tag is `latest` (the most recent release); set `VERYFORGE_TAG` in `.env` to pin a specific release.
+> **Image:** the `veryforge` service in `docker-compose.yml` pulls `ghcr.io/brasalabs6/veriforge-x`, the image this repository publishes to GitHub Container Registry on every release tag (`v*`). The default tag is `latest` (the most recent release); set `VERYFORGE_TAG` in `.env` to pin a specific release.
 
 ```bash
 git clone https://github.com/brasalabs6/veriforge-x.git
@@ -132,7 +132,7 @@ Several installation methods are available: an install script (`./install.sh`), 
 
 **Kali sandbox (worker Bash):** set `VERYFORGE_SANDBOX_MODE=kali` plus `VERYFORGE_KALI_MCP_URL` (kali-mcp base URL, e.g. `http://kali-mcp:8789`) and `VERYFORGE_KALI_MCP_KEY` (its `X-API-Key`) to run the worker's Bash tool inside a per-task Kali sandbox instead of the VeryForge container. The sandbox is created when a task's first worker run starts and destroyed after its last run ends; planner/main/chat keep the native Bash. If the orchestrator is unreachable, `VERYFORGE_SANDBOX_FALLBACK=0` fails the run outright, while the default (unset/`1`) falls back to the native Bash with a warning. `VERYFORGE_SANDBOX_CREATE_TIMEOUT` (Go duration, default `120s`) bounds each sandbox-create attempt and the orchestrator HTTP client, sized for Cloudflare Containers cold starts. The VeryForge filesystem is not visible inside the sandbox — file work stays on the host tools.
 
-**Output language:** this edition forces user-facing output into the selected language (English by default) via a small, code-fixed directive appended to each role's system prompt (it does not translate the reasoning body). Switch languages in Settings, or adapt that directive in `agent/prompt.go` (`langDirective`).
+**Output language:** VeryForge renders user-facing output into the selected language (English by default) via a small, code-fixed directive appended to each role's system prompt (it does not translate the reasoning body). Switch languages in Settings, or adapt that directive in `agent/prompt.go` (`langDirective`).
 
 **Concurrency:** the number of worker agents spawned per task is adjustable under "System settings" (default 3).
 

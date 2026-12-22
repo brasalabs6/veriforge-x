@@ -8,7 +8,7 @@
 #   VERYFORGE_TARGET_OS=linux             One target OS in single-target mode.
 #   VERYFORGE_TARGET_ARCH=amd64           One target arch in single-target mode.
 #   VERYFORGE_TARGETS=linux/amd64,...     Comma-separated targets for multi-target mode.
-#   VERYFORGE_BUILD_VERSION=v0.3.3        Version embedded in the binary and archive name.
+#   VERYFORGE_BUILD_VERSION=v0.1.0        Version embedded in the binary and archive name.
 #   VERYFORGE_OUTPUT=/path/to/veryforge       Explicit binary path in single-target mode.
 #   VERYFORGE_OUTPUT_DIR=dist             Directory for default binary paths.
 #   VERYFORGE_PACKAGE=1                   Create a zip archive for each target.
@@ -97,7 +97,7 @@ if [ -z "${VERYFORGE_BUILD_VERSION:-}" ]; then
     VERYFORGE_BUILD_VERSION="dev"
   fi
 fi
-# Release tags are commonly passed as v0.3.3; keep the binary version consistent.
+# Release tags are commonly passed as v0.1.0; keep the binary version consistent.
 VERYFORGE_BUILD_VERSION="${VERYFORGE_BUILD_VERSION#v}"
 VERYFORGE_OUTPUT_DIR="${VERYFORGE_OUTPUT_DIR:-dist}"
 VERYFORGE_PACKAGE_DIR="${VERYFORGE_PACKAGE_DIR:-$VERYFORGE_OUTPUT_DIR}"

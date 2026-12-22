@@ -129,7 +129,7 @@ CGO_ENABLED=0 go build -tags embedui -o veryforge ./cmd/veryforge
 
 ```bash
 ./build.sh --release
-# 产物：dist/veryforge-0.3.3-*.zip
+# 产物：dist/veryforge-0.1.0-*.zip
 ```
 
 UPX 自解压二进制可能与部分 Linux 内核、虚拟化环境或安全策略不兼容，因此默认不启用。可用 `VERYFORGE_TARGETS` 自定义目标；确认目标运行环境兼容时，可显式传入 `--upx` 进一步缩小二进制：
@@ -175,7 +175,7 @@ cd veriforge-x
 ```bash
 cd veriforge-x
 git pull                       # 更新 compose / 脚本（可选）
-# 指定版本：在 .env 设 VERYFORGE_TAG=v0.2.0；不设则用 latest
+# 指定版本：在 .env 设 VERYFORGE_TAG=v0.1.0；不设则用 latest
 docker compose pull veryforge
 docker compose up -d veryforge     # 换新镜像重启 → 自动迁移 schema
 docker image prune -f          # 清理旧镜像（可选）

@@ -83,7 +83,7 @@ func TestGraphOverviewExpandsAssociatedCompanyScope(t *testing.T) {
 		t.Fatalf("coverage missing: %#v", overview["coverage"])
 	}
 	// graph_overview no longer flattens the task/company scope rows into the
-	// coverage block: upstream refactor 06a43f3 (slim down the situation-overview
+	// coverage block: refactor 06a43f3 (slim down the situation-overview
 	// fields) dropped coverage["scope"], so company association now surfaces
 	// through host_count and the list_* asset tools below rather than a scope
 	// list. Assert the inherited company asset via host_count and the queries

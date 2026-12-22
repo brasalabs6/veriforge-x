@@ -223,8 +223,8 @@ i18n(web): 대시보드 네비게이션 라벨 한국어 번역
 - **모든 지표를 관측 가능한 사실에 접지합니다.** 규칙이 쓰는 문자열·User-Agent·행동 임계값은 이 저장소
   소스에서 실제로 확인되는 것이어야 하고, 추정으로 만들지 않습니다. 근거가 되는 소스 파일을 규칙 안에
   밝혀 주십시오(예: `veryforge-enrich/1.0` 지표는 `enrich/enrich.go` 에서 확인됩니다). 지표 일치 테스트
-  ([`detections/tests/indicators/`](detections/tests/indicators/))가 각 지표가 상류 소스와 규칙 양쪽에
-  여전히 있는지 검사하므로, 상류 재동기화로 소스 문자열이 바뀌면 규칙을 함께 고치지 않는 한 테스트가 실패합니다.
+  ([`detections/tests/indicators/`](detections/tests/indicators/))가 각 지표가 소스 트리와 규칙 양쪽에
+  여전히 있는지 검사하므로, 소스 변경로 소스 문자열이 바뀌면 규칙을 함께 고치지 않는 한 테스트가 실패합니다.
   기계 판독 지표 목록([`detections/indicators/veryforge_indicators.csv`](detections/indicators/veryforge_indicators.csv))을
   바꾸면, 그 지표를 그대로 담은 MISP 이벤트([`detections/indicators/veryforge_indicators.misp.json`](detections/indicators/veryforge_indicators.misp.json))도
   함께 갱신합니다. MISP 내보내기 테스트([`detections/tests/misp/`](detections/tests/misp/))가 두 파일이 행
@@ -262,7 +262,7 @@ detections/tests/sigma_lint/run.sh      # Sigma: SigmaHQ 관례 전체 검증기
 detections/tests/sigma_backends/run.sh  # Sigma 이식성: 상관 규칙이 여러 백엔드에서 변환되는지
 detections/tests/suricata/run.sh        # Suricata: pcap 합성 → suricata -r → 경보 수 단언
 detections/tests/attack/run.sh          # ATT&CK: 레이어 ↔ 규칙 양방향 정합
-detections/tests/indicators/run.sh      # 지표: 규칙의 고정 지표 ↔ 상류 소스 양방향 일치
+detections/tests/indicators/run.sh      # 지표: 규칙의 고정 지표 ↔ 소스 트리 양방향 일치
 detections/tests/misp/run.sh            # MISP: 지표 CSV ↔ MISP 이벤트 동기화 + pymisp 유효성
 ```
 
@@ -270,13 +270,13 @@ detections/tests/misp/run.sh            # MISP: 지표 CSV ↔ MISP 이벤트 �
 순서로 여덟을 순차 실행하고, 앞선 스위트가 실패해도 나머지를 끝까지 돌린 뒤 스위트별 PASS/FAIL 요약을
 출력하며, 하나라도 실패하면 0 이 아닌 코드로 끝납니다. 이 러너를 pre-commit 훅으로 바로 거는 설정 예시가
 저장소 루트의 [`.pre-commit-config.yaml`](.pre-commit-config.yaml)에 있습니다. `pip install pre-commit &&
-pre-commit install` 로 설치하면, 탐지 규칙이나 그 규칙이 고정한 상류 소스가 바뀌는 커밋에서만(CI 와 같은
+pre-commit install` 로 설치하면, 탐지 규칙이나 그 규칙이 고정한 소스 트리가 바뀌는 커밋에서만(CI 와 같은
 범위) 러너가 돌아 규칙·테스트 불일치를 푸시 전에 잡습니다. 같은 설정 파일에는 문서 내부 링크·이미지·앵커를
 검사하는 `docs` 훅(위 기여 절차 3번의 `check-doc-links.py`)도 함께 들어 있습니다.
 
 이 여덟 테스트는 저장소 CI([`.github/workflows/detections.yml`](.github/workflows/detections.yml))가
-`detections/` 아래가 바뀐 푸시·PR 마다 돌립니다. 지표 일치 테스트는 그 지표가 가리키는 상류 소스 파일
-(`enrich/`·`selfupdate/`·`guard/`·`db/`·`cmd/veryforge/main.go`)이 바뀔 때도 돌아, 상류 재동기화가 User-Agent·
+`detections/` 아래가 바뀐 푸시·PR 마다 돌립니다. 지표 일치 테스트는 그 지표가 가리키는 소스 트리 파일
+(`enrich/`·`selfupdate/`·`guard/`·`db/`·`cmd/veryforge/main.go`)이 바뀔 때도 돌아, 소스 변경가 User-Agent·
 마커·기본 포트를 바꿔 규칙이 조용히 낡는 경우를 함께 잡습니다. 따라서 규칙만 바꾸고 테스트·레이어를 갱신하지 않은 변경, SigmaHQ 관례를
 깨뜨린 규칙, 또는 소스와 어긋난 규칙은 머지 전에 CI 에서 빨갛게 드러납니다.
 

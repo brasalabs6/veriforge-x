@@ -1,7 +1,7 @@
 name: detections
 # 탐지 규칙(Sigma·Suricata·ATT&CK 레이어)이 바뀌는 푸시·PR 마다, 그 규칙이 실제로
-# 발화하고, 여러 SIEM 백엔드로 변환되며, 커버리지 레이어가 규칙과 일치하고, 지표가 상류
-# 소스와 여전히 맞으며, SigmaHQ 관례 전체 검증을 통과하는지 재현 테스트로 검증한다. 규칙만
+# 발화하고, 여러 SIEM 백엔드로 변환되며, 커버리지 레이어가 규칙과 일치하고, 지표가 소스
+# 트리와 여전히 맞으며, SigmaHQ 관례 전체 검증을 통과하는지 재현 테스트로 검증한다. 규칙만
 # 바꾸고 테스트·레이어를 갱신하지 않은 변경은 여기서 빨갛게 드러난다. CONTRIBUTING.md 와
 # detections/tests/README.md 가 약속하는 "여덟 테스트가 기여 계약을 기계적으로 강제한다"를
 # 머지 게이트로 실제로 뒷받침하는 워크플로다. Go 빌드·정적 분석·테스트는 ci.yml 이 맡는다.
@@ -10,7 +10,7 @@ name: detections
 # 방어 가이드(docs/defense-{ko,en}.md) 안에 산문으로 들어 있는 인라인 Sigma 상관 템플릿의
 # 정합 검사다. 셋 다 여덟 규칙 테스트와 별개이고 run-all.sh 가 똑같이 돌린다. 세 번째 게이트는
 # 그 템플릿이 방어 가이드에 단언한 사실(`sigma check` 통과·splunk/eql/loki 변환·lucene/kusto
-# 상관 미지원·ko/en 규칙 본문 동일)을 재현해, 상류 sigma-cli·백엔드가 올라가 산문이 조용히
+# 상관 미지원·ko/en 규칙 본문 동일)을 재현해, sigma-cli·백엔드가 올라가 산문이 조용히
 # 낡는 경우를 머지 게이트에서 잡는다.
 #
 # 여덟 테스트는 Docker 만 있으면 돈다(ubuntu-latest 러너에 Docker 가 들어 있다). 러너가
@@ -88,7 +88,7 @@ jobs:
         run: detections/tests/suricata/run.sh
       - name: ATT&CK 레이어 ↔ 규칙 정합 테스트
         run: detections/tests/attack/run.sh
-      - name: 탐지 지표 ↔ 상류 소스 일치 테스트 (상류 재동기화 드리프트 가드)
+      - name: 탐지 지표 ↔ 소스 트리 일치 테스트 (소스 변경 드리프트 가드)
         run: detections/tests/indicators/run.sh
       - name: 지표 MISP 내보내기 ↔ CSV 동기화 테스트 (pymisp 로 MISP 형식 유효성 검증)
         run: detections/tests/misp/run.sh

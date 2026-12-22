@@ -130,7 +130,7 @@ Hay varios métodos de instalación: un script de instalación (`./install.sh`),
 
 **LLM:** `export ANTHROPIC_API_KEY=sk-...` (o `OPENAI_API_KEY`), o introdúzcala en la página "LLM settings" de la interfaz. Variables de entorno opcionales: `VERYFORGE_LLM_PROVIDER` / `VERYFORGE_LLM_MODEL` / `VERYFORGE_LLM_BASE_URL` / `VERYFORGE_LLM_PROXY`. Para usar un modelo local o abierto, apunte `VERYFORGE_LLM_BASE_URL` a un endpoint compatible con OpenAI.
 
-**Idioma de salida:** esta edición fuerza la salida orientada al usuario al idioma seleccionado (inglés de forma predeterminada) mediante una pequeña directiva fijada en el código que se añade al system prompt de cada rol (no traduce el cuerpo de razonamiento). Cambie de idioma en Ajustes, o adapte esa directiva en `agent/prompt.go` (`langDirective`).
+**Idioma de salida:** VeryForge muestra la salida orientada al usuario al idioma seleccionado (inglés de forma predeterminada) mediante una pequeña directiva fijada en el código que se añade al system prompt de cada rol (no traduce el cuerpo de razonamiento). Cambie de idioma en Ajustes, o adapte esa directiva en `agent/prompt.go` (`langDirective`).
 
 **Concurrencia:** el número de agentes worker generados por tarea es ajustable en "System settings" (3 por defecto).
 

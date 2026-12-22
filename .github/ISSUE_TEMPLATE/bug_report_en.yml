@@ -63,7 +63,7 @@ body:
     attributes:
       label: Version
       description: Enter the release tag or commit hash.
-      placeholder: "e.g. v2.2.0 or b45ba04"
+      placeholder: "e.g. v0.1.0 or b45ba04"
     validations:
       required: true
   - type: input
