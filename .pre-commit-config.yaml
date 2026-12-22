@@ -38,3 +38,9 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      - id: brand
+        name: 폐기된 이전 이름·업스트림 핸들 잔재 검사
+        entry: python3 -I scripts/check-brand.py
+        language: system
+        pass_filenames: false
+        always_run: true

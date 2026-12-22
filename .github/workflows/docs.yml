@@ -31,3 +31,5 @@ jobs:
       # 격리해 실행한다.
       - name: 문서 내부 링크·이미지·앵커 무결성 검사
         run: python3 -I scripts/check-doc-links.py
+      - name: 브랜드 가드 (폐기된 이전 이름·업스트림 핸들 잔재 검사)
+        run: python3 -I scripts/check-brand.py
