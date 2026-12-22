@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import type { Agent } from "@/lib/types";
 
 // 기본 에이전트(builtin)의 이름·설명·프롬프트 변수 라벨은 DB 시드 데이터라
-// 중국어로만 들어 있다(db/db.go 의 builtinAgents, server/finding_retests.go 의
+// 중국어로 들어 있다(db/db.go 의 builtinAgents, server/finding_retests.go 의
 // 漏洞复测 에이전트). DB 값을 언어별로 둘 수 없고 시드가 ON CONFLICT DO NOTHING 이라
 // 이미 설치된 인스턴스에는 반영되지도 않으므로, 화면에서는 key 로 메시지 파일
 // (web/messages/{ko,en,zh,es,ja}.json 의 builtinAgents 네임스페이스)에서 번역을 찾아

@@ -12,7 +12,7 @@
  * 들어 있는 중국어는 번역 대상이 아니다(BRIEF: 주석 번역은 우선순위 최하).
  *
  * 산출물(web/messages/):
- *   - zh.json          네임스페이스로 중첩된 { 키: "원문 중국어" }  (상류 대조용 원본 보존)
+ *   - zh.json          네임스페이스로 중첩된 { 키: "원문 중국어" }
  *   - ko.json          같은 뼈대, 값은 "" (B3 에서 한국어로 채움)
  *   - zh.sources.json  키별 출처(파일:줄)·종류·플레이스홀더 — B2 배선, B3 번역, 드리프트 추적용
  *
@@ -25,7 +25,7 @@
  * 네임스페이스는 파일 경로에서 얻는다. 예) src/app/(main)/system/llm/page.tsx
  *   → app.main.system.llm.page  (라우트 그룹 괄호 제거, _폴더의 밑줄 제거)
  * 키는 원문의 sha1 앞 8자다. 순서·파일이 바뀌어도 같은 문구는 같은 키를 받아
- * 재실행 diff 가 작다(상류 업데이트 대조에 유리).
+ * 재실행 diff 가 작다.
  *
  * 실행:  npm run extract:i18n
  */
@@ -225,8 +225,7 @@ function readTree(name: string): Tree {
 /**
  * 비파괴 병합. 추출이 새로 만든 트리(fresh)의 최상위 네임스페이스는 코드가 진실이므로
  * 그대로 쓰고, 기존 파일(existing)에만 있는 최상위 네임스페이스(=손으로 번역한 큐레이션
- * 네임스페이스)는 보존한다. 추출 네임스페이스 안의 오래된(상류에서 사라진) 키는 자연히
- * 빠진다(상류 대조에 유리).
+ * 네임스페이스)는 보존한다. 추출 네임스페이스 안의 오래된 키는 자연히 빠진다.
  */
 function mergeCurated(fresh: Tree, existing: Tree): Tree {
   const extractedTop = new Set(Object.keys(fresh));
@@ -270,7 +269,7 @@ for (const absFile of scannedFiles) {
 const topNs = [...byNs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
 
 console.log("─".repeat(64));
-console.log("VeryForge i18n 추출 완료");
+console.log("VeryForge i18n extraction complete");
 console.log("─".repeat(64));
 console.log(`스캔한 파일            : ${scannedFiles.length} (src/ 아래 .ts/.tsx, scripts 제외)`);
 console.log(`한자 포함 파일         : ${fileWithHan}`);

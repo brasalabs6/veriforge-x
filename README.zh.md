@@ -16,8 +16,6 @@ AI 自主渗透测试系统（Go 后端 + Next.js 前端）
 
 ## 截图预览
 
-> 完整交互见[在线 Demo](https://github.com/brasalabs6/veriforge-x/)。
-
 | 仪表盘（总览 / Token 消耗 / 活动流） | 任务列表 |
 | :---: | :---: |
 | ![仪表盘](screenshots/dashboard.png) | ![任务](screenshots/tasks.png) |

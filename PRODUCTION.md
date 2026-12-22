@@ -1,12 +1,12 @@
 # Production — veriforge-x
 
-> **Função deste arquivo:** descrever somente o estado publicado/implantado comprovável. Data-base: 18/12/2026 (Brasília). Um plano ou PR não altera esta página para «verificado».
+> **Função deste arquivo:** descrever somente o estado publicado/implantado comprovável. Data-base: 22/12/2026 (Brasília). Um plano ou PR não altera esta página para «verificado».
 
 ## Estado observado
 - **Tipo de entrega:** Serviço de análise defensiva e CLI.
-- **Evidência:** SRV02 global.8 ativo; o build-info do binário liga a revisão a [#4](https://github.com/brasalabs6/veriforge-x/pull/4). Não implica smoke atual nem CI verde.
-- **Referências canônicas:** `CHANGELOG.md`, workflow de release e docs de operação; não confundir deploy do backend com entrega dos adaptadores.
-- **Responsável pelo status:** mantenedor do repositório ou responsável registrado no runbook. A identidade do operador da próxima promoção ainda precisa constar no respectivo recibo.
+- **Evidência:** nenhum deploy ou release publicado a partir deste repositório.
+- **Referências canônicas:** `CHANGELOG.md`, workflow de release e docs de operação.
+- **Responsável pelo status:** mantenedor do repositório ou responsável registrado no runbook.
 - **Promoção por este commit:** nenhuma. Gaps e critérios de release continuam **pendentes** no [roadmap](ROADMAP.md).
 
 ## Recibo exigido a cada release, deploy, canário ou rollback

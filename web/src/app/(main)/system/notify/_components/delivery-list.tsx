@@ -20,7 +20,7 @@ import type { NotificationChannel, NotificationDelivery } from "@/lib/types";
 export function DeliveryList({ channels }: { channels: NotificationChannel[] }) {
   const t = useTranslations("notifyPage");
   // 전송 상태·심각도 라벨은 전역 공유 `status` 네임스페이스에서 온다(StatusBadge 와 동일 출처).
-  // lib/status.ts 의 중국어는 상류 대조용 죽은 폴백이라 직접 쓰지 않는다(턴 129 함정 참조).
+  // lib/status.ts 의 중국어는 사용하지 않는 폴백이라 직접 쓰지 않는다.
   const ts = useTranslations("status");
   const tp = useTranslations("pagination");
   const [rows, setRows] = React.useState<NotificationDelivery[]>([]);
