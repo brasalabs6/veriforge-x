@@ -13,6 +13,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOW = {
     os.path.join("third_party", "norma", "LICENSE"),
+    os.path.join("scripts", "check-brand.py"),
 }
 PATTERN = re.compile(
     r"artex|autumn-27|jiwoochris|jiwoo|autopentest|artex-global|artex-ko",
